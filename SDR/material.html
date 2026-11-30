@@ -131,6 +131,69 @@ footer{color:#8A94A6;font-size:13px;padding:8px 0 40px}
   <p class="lead" style="margin-top:12px"><b>O aviso para o time:</b> nome e telefone · quer organizar o financeiro · decide · precisa este mês · horário preferido · conversa completa.</p>
 </section>
 
+<section id="prompt">
+  <h2><span>5</span>O prompt para criar essa IA no VS Code</h2>
+  <p class="lead">Preencha a Ficha e cole no Claude Code, dentro de uma pasta vazia.</p>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('ptxt').textContent).then(()=>this.textContent='Copiado ✓')" style="font:700 14px Inter,sans-serif;background:#2563EB;color:#fff;border:0;border-radius:9px;padding:11px 20px;cursor:pointer;margin-bottom:12px">Copiar o prompt</button>
+  <pre id="ptxt" style="white-space:pre-wrap;font:13px/1.55 Consolas,monospace;background:#0D1117;color:#E6EDF7;border-radius:12px;padding:18px">Quero criar uma IA de primeiro atendimento no WhatsApp para a minha empresa.
+Não sei programar: explique em linguagem simples, tome as decisões técnicas
+e só me pergunte o que for decisão de negócio.
+
+FICHA DA EMPRESA (troque o que está entre colchetes)
+- Empresa e o que faz: [ ]
+- Cidade, horário, site e Instagram: [ ]
+- Nome do atendente e tom de voz: [ ]
+- O que a IA pode informar: [ ]
+- Perguntas frequentes e respostas: [ ]
+- As 3 perguntas ao lead: [o que precisa / quem decide / para quando]
+- O que conta como compromisso: [reunião, visita, avaliação]
+- Quem recebe o lead (nome e WhatsApp): [ ]
+- O que a IA nunca pode dizer ou prometer: [ ]
+Use só a Ficha como fonte. Se faltar algo, pergunte. Não invente.
+
+TECNOLOGIA
+Node + TypeScript, Evolution API para o WhatsApp, API da Anthropic (Claude)
+para as respostas, um banco simples (SQLite) e Docker.
+
+O QUE A IA FAZ
+1. Responde o primeiro contato a qualquer hora, com mensagens curtas.
+2. Faz uma pergunta por vez, seguindo a Ficha.
+3. Classifica: QUER COMPRAR (tem a necessidade agora, decide e tem prazo)
+   ou SÓ OLHANDO.
+4. Oferece o compromisso e anota o horário preferido.
+5. Envia a quem recebe o lead um resumo: nome, telefone, pedido, respostas,
+   classificação, horário e a conversa.
+
+PASSA PARA UMA PESSOA QUANDO
+Pedirem desconto, houver reclamação, a resposta não estiver na Ficha, a pessoa
+pedir para falar com alguém ou o lead estiver pronto para avançar.
+
+TRAVAS (no código, não só no texto da IA)
+- Começa desligada. Modo teste responde só números que eu cadastrar.
+- Nunca negocia preço, promete prazo, inventa resposta ou fecha venda.
+- Se uma pessoa da equipe responder, a IA sai da conversa.
+- Se pedirem para parar, confirma e não escreve mais.
+- Espera alguns segundos para juntar mensagens seguidas; nunca responde duas vezes.
+- Limite de conversas por dia e de mensagens por hora.
+- Se der erro, avisa uma pessoa.
+- Se perguntarem se é um robô, diz a verdade.
+- Chaves só no arquivo .env, nunca no código nem no chat.
+- Ignora grupos. Protege o webhook com um segredo.
+- Guarda só o necessário e apaga os dados de quem pedir (LGPD).
+
+TELA SIMPLES
+Com senha: ligar, desligar ou modo teste; ver as conversas e os resumos;
+editar o roteiro sem mexer no código.
+
+COMO TRABALHAR
+Antes de programar, escreva um plano curto e como você entendeu o meu negócio,
+e espere eu confirmar. Faça por etapas, testando cada uma. Escreva testes para
+as travas. No fim, rode comigo estes 5 testes: pergunta fora da Ficha, pedido de
+desconto, &quot;quero falar com alguém&quot;, &quot;pare&quot; e três mensagens seguidas.
+Depois me guie para colocar no servidor.
+</pre>
+</section>
+
 <div class="fim">
   <h2>O próximo passo</h2>
   <p>Faça hoje o teste da etapa 1: mande uma mensagem para a sua empresa fora do expediente e anote quando a resposta chega. Se quiser olhar isso junto, <a href="https://cal.com/zenite/60min">peça uma consultoria estratégica gratuita</a>.</p>
