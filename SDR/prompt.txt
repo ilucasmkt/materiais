@@ -18,14 +18,23 @@ TECNOLOGIA
 Node + TypeScript, Evolution API para o WhatsApp, API da Anthropic (Claude)
 para as respostas, um banco simples (SQLite) e Docker.
 
+ANTES DE PROGRAMAR
+1. Confira comigo o que eu já tenho: Node, Docker, chave da Anthropic, Evolution
+   API (endereço e chave) e um número de WhatsApp só para teste.
+2. Para cada item que faltar, me ensine o passo a passo para conseguir.
+3. Escreva um plano curto, com o que entendeu do meu negócio e as etapas, e
+   espere eu confirmar.
+
 O QUE A IA FAZ
-1. Responde o primeiro contato a qualquer hora, com mensagens curtas.
-2. Faz uma pergunta por vez, seguindo a Ficha.
+1. Responde o primeiro contato a qualquer hora, em mensagens curtas (até 3
+   linhas), com uma pergunta por vez, no tom da Ficha.
+2. Segue as 3 perguntas da Ficha e lembra o que o lead já respondeu (guarda o
+   histórico de cada conversa).
 3. Classifica: QUER COMPRAR (tem a necessidade agora, decide e tem prazo)
    ou SÓ OLHANDO.
 4. Oferece o compromisso e anota o horário preferido.
-5. Envia a quem recebe o lead um resumo: nome, telefone, pedido, respostas,
-   classificação, horário e a conversa.
+5. Envia a quem recebe o lead um resumo no WhatsApp: nome, telefone, pedido,
+   respostas, classificação, horário e a conversa.
 
 PASSA PARA UMA PESSOA QUANDO
 Pedirem desconto, houver reclamação, a resposta não estiver na Ficha, a pessoa
@@ -37,10 +46,11 @@ TRAVAS (no código, não só no texto da IA)
 - Se uma pessoa da equipe responder, a IA sai da conversa.
 - Se pedirem para parar, confirma e não escreve mais.
 - Espera alguns segundos para juntar mensagens seguidas; nunca responde duas vezes.
-- Limite de conversas por dia e de mensagens por hora.
+- Limite de conversas novas por dia e de mensagens por hora, com intervalo
+  variável entre elas, para não parecer robô e não arriscar o número.
 - Se der erro, avisa uma pessoa.
 - Se perguntarem se é um robô, diz a verdade.
-- Chaves só no arquivo .env, nunca no código nem no chat.
+- Chaves só no arquivo .env (com um .env.example sem segredos), nunca no código nem no chat.
 - Ignora grupos. Protege o webhook com um segredo.
 - Guarda só o necessário e apaga os dados de quem pedir (LGPD).
 
@@ -49,8 +59,10 @@ Com senha: ligar, desligar ou modo teste; ver as conversas e os resumos;
 editar o roteiro sem mexer no código.
 
 COMO TRABALHAR
-Antes de programar, escreva um plano curto e como você entendeu o meu negócio,
-e espere eu confirmar. Faça por etapas, testando cada uma. Escreva testes para
-as travas. No fim, rode comigo estes 5 testes: pergunta fora da Ficha, pedido de
-desconto, "quero falar com alguém", "pare" e três mensagens seguidas.
-Depois me guie para colocar no servidor.
+Faça por etapas, testando cada uma, e rode primeiro no meu computador antes de
+qualquer servidor. Escreva testes para as travas. Crie um README em português,
+com o passo a passo para instalar, ligar, desligar e conectar o WhatsApp (criar
+a instância na Evolution, ler o QR code e apontar o webhook para a IA). No fim,
+rode comigo estes 5 testes: pergunta fora da Ficha, pedido de desconto,
+"quero falar com alguém", "pare" e três mensagens seguidas. Só depois me guie
+para colocar no servidor. Não ligue para leads de verdade antes de eu dizer.

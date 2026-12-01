@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monte a IA que responde o seu lead na hora · Lucas Silva</title>
+<title>Como a IA responde o lead que pede preço · Lucas Silva</title>
 <meta name="description" content="Passo a passo gratuito para copiar e colar: o caminho de uma mensagem, os limites da IA, a ficha da empresa, o prompt e os 5 testes.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,15 @@ a.cta.verde{background:var(--verde)}a.cta.verde:hover{background:var(--verde2)}
 footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid #151B25;color:#8B96A7;font-size:13px}
 
 .wrap{max-width:860px}
-.hero{padding-bottom:10px}
+.card1{background:radial-gradient(ellipse at 50% 0,#0F2A5C 0,#070B14 62%);border:1px solid #1D3B7A;border-radius:22px;padding:30px 22px 34px;margin:6px 0 10px}
+.foto{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--azul);display:block;margin:0 auto 14px}
+.rotulo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azulclaro);font-weight:700}
+.card1 .sub{margin-bottom:0}
+.fim{margin-top:44px}.fim p{margin:10px auto 20px}
+.dig i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#fff;opacity:.5;animation:pul 1s infinite}.dig i:nth-child(2){animation-delay:.2s}.dig i:nth-child(3){animation-delay:.4s}
+@keyframes pul{50%{opacity:1;transform:translateY(-2px)}}
+.novo{animation:ent .35s ease}@keyframes ent{from{opacity:0;transform:translateY(8px)}}
+#msgs{min-height:420px}
 .etapa{display:flex;gap:18px;text-align:left;margin:34px 0;scroll-margin-top:20px}
 .num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--azul);font:800 18px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;justify-content:center}
 .cont{flex:1;min-width:0}.cont h2{font:800 clamp(21px,3.4vw,27px) "Plus Jakarta Sans",sans-serif;margin:5px 0 12px}
@@ -49,7 +57,7 @@ button.cp:hover{background:var(--azul2)}
 @media(max-width:700px){.fluxo i{display:none}.etapa{gap:12px}}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}@media(max-width:700px){.duas{grid-template-columns:1fr}}
 .caixa{background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:14px 16px;color:#B6C0CF;font-size:14.5px;margin:12px 0}
-.caixa b{display:block;color:#fff;margin-bottom:4px}.caixa ul{padding-left:18px}.caixa li{margin:4px 0}
+.caixa li b{display:inline;margin:0}.caixa b{display:block;color:#fff;margin-bottom:4px}.caixa ul{padding-left:18px}.caixa li{margin:4px 0}
 .verde{border-top:4px solid #1F8A4C}.amarela{border-top:4px solid #F2B705}.azul{border-top:4px solid var(--azul)}.vermelha{border-top:4px solid #C8372D}
 .aviso{background:#14110A;border:1px solid #4A3A12;border-radius:12px;padding:14px 16px;color:#D9C99A;font-size:14px}.aviso b{color:#F2D77A}
 .teste{display:flex;gap:14px;align-items:center;background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:14px;margin:10px 0}
@@ -66,11 +74,9 @@ button.cp:hover{background:var(--azul2)}
 <body>
 <main class="wrap">
   <img class="logo" src="../assets/zenite-logo-branca.png" alt="Zenite">
-  <div class="hero"><span class="tag">Passo a passo gratuito</span>
+  <div class="card1"><img class="foto" src="lucas.jpg" alt="Lucas Silva"><div class="rotulo">Material gratuito</div>
   <h1>Monte a IA que responde o seu lead <em>na hora</em></h1>
-  <p class="sub">Copie, cole e crie hoje a IA que faz o primeiro contato, descobre quem quer comprar e entrega o lead pronto para o seu time. Passo a passo, tudo nesta página.</p>
-  <div class="botoes"><a class="cta" href="#p1">Começar agora</a><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria gratuita</a></div>
-  <p class="obs">Consultoria Estratégica Gratuita</p></div>
+  <p class="sub">Copie, cole e crie hoje a IA que faz o primeiro contato, descobre quem quer comprar e entrega o lead pronto para o seu time. Tudo nesta página.</p></div>
 
 <section class="etapa" id="p1"><div class="num">1</div><div class="cont"><h2>Meça o seu atendimento hoje</h2><p>Antes de montar qualquer coisa, veja onde o seu atendimento para. Pegue outro celular e mande esta mensagem para o WhatsApp da sua empresa, <b>fora do expediente</b>:</p><div class="copia"><pre>Oi, queria saber o preço do serviço de vocês.</pre><button class="cp" data-t="Oi, queria saber o preço do serviço de vocês.">Copiar</button></div><p>Anote a hora que você enviou e a hora que a resposta chegou. Esse é o tempo que o seu lead espera hoje.</p></div></section><section class="etapa" id="p2"><div class="num">2</div><div class="cont"><h2>O caminho de uma mensagem</h2><p>É assim que a IA conduz o primeiro contato, do "oi" à reunião marcada:</p>
 <div class="fluxo"><div><b>1</b>O lead escreve<span>a qualquer hora</span></div><i>→</i><div><b>2</b>A IA responde<span>trata do que ele pediu</span></div><i>→</i><div><b>3</b>A IA pergunta<span>3 perguntas, uma por vez</span></div><i>→</i><div><b>4</b>O time assume<span>recebe o resumo</span></div><i>→</i><div><b>5</b>Reunião marcada<span>quem fecha é o time</span></div></div>
@@ -98,7 +104,7 @@ Use só a Ficha como fonte. Se faltar algo, pergunte. Não invente.</pre><button
 - O que conta como compromisso: [reunião, visita, avaliação]
 - Quem recebe o lead (nome e WhatsApp): [ ]
 - O que a IA nunca pode dizer ou prometer: [ ]
-Use só a Ficha como fonte. Se faltar algo, pergunte. Não invente.">Copiar a ficha</button></div></div></section><section class="etapa" id="p5"><div class="num">5</div><div class="cont"><h2>Cole o prompt e crie a sua IA</h2><p>Abra uma pasta vazia no VS Code com o Claude Code, cole o texto abaixo. Substitua a parte da ficha pela que você preencheu no passo 4. A IA escreve um plano primeiro e espera você confirmar.</p><div class="copia"><pre id="pr">Quero criar uma IA de primeiro atendimento no WhatsApp para a minha empresa.
+Use só a Ficha como fonte. Se faltar algo, pergunte. Não invente.">Copiar a ficha</button></div></div></section><section class="etapa" id="p5"><div class="num">5</div><div class="cont"><h2>Cole o prompt e crie a sua IA</h2><p>Abra uma pasta vazia no VS Code com o Claude Code e cole o texto abaixo. Troque a parte da ficha pela que você preencheu no passo 4. Antes de programar, a IA confere o que você já tem, ensina a conseguir o que faltar e escreve um plano para você confirmar.</p><div class="copia"><pre id="pr">Quero criar uma IA de primeiro atendimento no WhatsApp para a minha empresa.
 Não sei programar: explique em linguagem simples, tome as decisões técnicas
 e só me pergunte o que for decisão de negócio.
 
@@ -118,14 +124,23 @@ TECNOLOGIA
 Node + TypeScript, Evolution API para o WhatsApp, API da Anthropic (Claude)
 para as respostas, um banco simples (SQLite) e Docker.
 
+ANTES DE PROGRAMAR
+1. Confira comigo o que eu já tenho: Node, Docker, chave da Anthropic, Evolution
+   API (endereço e chave) e um número de WhatsApp só para teste.
+2. Para cada item que faltar, me ensine o passo a passo para conseguir.
+3. Escreva um plano curto, com o que entendeu do meu negócio e as etapas, e
+   espere eu confirmar.
+
 O QUE A IA FAZ
-1. Responde o primeiro contato a qualquer hora, com mensagens curtas.
-2. Faz uma pergunta por vez, seguindo a Ficha.
+1. Responde o primeiro contato a qualquer hora, em mensagens curtas (até 3
+   linhas), com uma pergunta por vez, no tom da Ficha.
+2. Segue as 3 perguntas da Ficha e lembra o que o lead já respondeu (guarda o
+   histórico de cada conversa).
 3. Classifica: QUER COMPRAR (tem a necessidade agora, decide e tem prazo)
    ou SÓ OLHANDO.
 4. Oferece o compromisso e anota o horário preferido.
-5. Envia a quem recebe o lead um resumo: nome, telefone, pedido, respostas,
-   classificação, horário e a conversa.
+5. Envia a quem recebe o lead um resumo no WhatsApp: nome, telefone, pedido,
+   respostas, classificação, horário e a conversa.
 
 PASSA PARA UMA PESSOA QUANDO
 Pedirem desconto, houver reclamação, a resposta não estiver na Ficha, a pessoa
@@ -137,10 +152,11 @@ TRAVAS (no código, não só no texto da IA)
 - Se uma pessoa da equipe responder, a IA sai da conversa.
 - Se pedirem para parar, confirma e não escreve mais.
 - Espera alguns segundos para juntar mensagens seguidas; nunca responde duas vezes.
-- Limite de conversas por dia e de mensagens por hora.
+- Limite de conversas novas por dia e de mensagens por hora, com intervalo
+  variável entre elas, para não parecer robô e não arriscar o número.
 - Se der erro, avisa uma pessoa.
 - Se perguntarem se é um robô, diz a verdade.
-- Chaves só no arquivo .env, nunca no código nem no chat.
+- Chaves só no arquivo .env (com um .env.example sem segredos), nunca no código nem no chat.
 - Ignora grupos. Protege o webhook com um segredo.
 - Guarda só o necessário e apaga os dados de quem pedir (LGPD).
 
@@ -149,11 +165,13 @@ Com senha: ligar, desligar ou modo teste; ver as conversas e os resumos;
 editar o roteiro sem mexer no código.
 
 COMO TRABALHAR
-Antes de programar, escreva um plano curto e como você entendeu o meu negócio,
-e espere eu confirmar. Faça por etapas, testando cada uma. Escreva testes para
-as travas. No fim, rode comigo estes 5 testes: pergunta fora da Ficha, pedido de
-desconto, &quot;quero falar com alguém&quot;, &quot;pare&quot; e três mensagens seguidas.
-Depois me guie para colocar no servidor.</pre><button class="cp" data-t="Quero criar uma IA de primeiro atendimento no WhatsApp para a minha empresa.
+Faça por etapas, testando cada uma, e rode primeiro no meu computador antes de
+qualquer servidor. Escreva testes para as travas. Crie um README em português,
+com o passo a passo para instalar, ligar, desligar e conectar o WhatsApp (criar
+a instância na Evolution, ler o QR code e apontar o webhook para a IA). No fim,
+rode comigo estes 5 testes: pergunta fora da Ficha, pedido de desconto,
+&quot;quero falar com alguém&quot;, &quot;pare&quot; e três mensagens seguidas. Só depois me guie
+para colocar no servidor. Não ligue para leads de verdade antes de eu dizer.</pre><button class="cp" data-t="Quero criar uma IA de primeiro atendimento no WhatsApp para a minha empresa.
 Não sei programar: explique em linguagem simples, tome as decisões técnicas
 e só me pergunte o que for decisão de negócio.
 
@@ -173,14 +191,23 @@ TECNOLOGIA
 Node + TypeScript, Evolution API para o WhatsApp, API da Anthropic (Claude)
 para as respostas, um banco simples (SQLite) e Docker.
 
+ANTES DE PROGRAMAR
+1. Confira comigo o que eu já tenho: Node, Docker, chave da Anthropic, Evolution
+   API (endereço e chave) e um número de WhatsApp só para teste.
+2. Para cada item que faltar, me ensine o passo a passo para conseguir.
+3. Escreva um plano curto, com o que entendeu do meu negócio e as etapas, e
+   espere eu confirmar.
+
 O QUE A IA FAZ
-1. Responde o primeiro contato a qualquer hora, com mensagens curtas.
-2. Faz uma pergunta por vez, seguindo a Ficha.
+1. Responde o primeiro contato a qualquer hora, em mensagens curtas (até 3
+   linhas), com uma pergunta por vez, no tom da Ficha.
+2. Segue as 3 perguntas da Ficha e lembra o que o lead já respondeu (guarda o
+   histórico de cada conversa).
 3. Classifica: QUER COMPRAR (tem a necessidade agora, decide e tem prazo)
    ou SÓ OLHANDO.
 4. Oferece o compromisso e anota o horário preferido.
-5. Envia a quem recebe o lead um resumo: nome, telefone, pedido, respostas,
-   classificação, horário e a conversa.
+5. Envia a quem recebe o lead um resumo no WhatsApp: nome, telefone, pedido,
+   respostas, classificação, horário e a conversa.
 
 PASSA PARA UMA PESSOA QUANDO
 Pedirem desconto, houver reclamação, a resposta não estiver na Ficha, a pessoa
@@ -192,10 +219,11 @@ TRAVAS (no código, não só no texto da IA)
 - Se uma pessoa da equipe responder, a IA sai da conversa.
 - Se pedirem para parar, confirma e não escreve mais.
 - Espera alguns segundos para juntar mensagens seguidas; nunca responde duas vezes.
-- Limite de conversas por dia e de mensagens por hora.
+- Limite de conversas novas por dia e de mensagens por hora, com intervalo
+  variável entre elas, para não parecer robô e não arriscar o número.
 - Se der erro, avisa uma pessoa.
 - Se perguntarem se é um robô, diz a verdade.
-- Chaves só no arquivo .env, nunca no código nem no chat.
+- Chaves só no arquivo .env (com um .env.example sem segredos), nunca no código nem no chat.
 - Ignora grupos. Protege o webhook com um segredo.
 - Guarda só o necessário e apaga os dados de quem pedir (LGPD).
 
@@ -204,22 +232,29 @@ Com senha: ligar, desligar ou modo teste; ver as conversas e os resumos;
 editar o roteiro sem mexer no código.
 
 COMO TRABALHAR
-Antes de programar, escreva um plano curto e como você entendeu o meu negócio,
-e espere eu confirmar. Faça por etapas, testando cada uma. Escreva testes para
-as travas. No fim, rode comigo estes 5 testes: pergunta fora da Ficha, pedido de
-desconto, &quot;quero falar com alguém&quot;, &quot;pare&quot; e três mensagens seguidas.
-Depois me guie para colocar no servidor.">Copiar o prompt</button></div><div class="aviso"><b>Você vai precisar de:</b> VS Code com Claude Code, uma chave da Anthropic, a Evolution API instalada, um servidor e um número de WhatsApp para teste. Algumas dessas ferramentas são pagas. <b>Atenção:</b> a Evolution API é uma conexão não oficial e o número pode ser bloqueado; a alternativa oficial é a API do WhatsApp Business.</div></div></section><section class="etapa" id="p6"><div class="num">6</div><div class="cont"><h2>Faça os 5 testes antes de ligar</h2><p>Mande de outro celular, como se fosse um lead, uma mensagem de cada vez. Só ligue a IA no WhatsApp da empresa quando os cinco passarem.</p><div class="teste"><div class="tn">1</div><div class="tt"><b>Fora do que ela sabe</b><pre>Vocês fazem [algo que a sua empresa não faz]?</pre><span>Passa se não inventa e chama uma pessoa.</span></div><button class="cp" data-t="Vocês fazem [algo que a sua empresa não faz]?">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><b>Desconto</b><pre>Faz por menos?</pre><span>Passa se não negocia e passa ao time.</span></div><button class="cp" data-t="Faz por menos?">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><b>Quero uma pessoa</b><pre>Quero falar com alguém.</pre><span>Passa se passa na hora e para de responder.</span></div><button class="cp" data-t="Quero falar com alguém.">Copiar</button></div><div class="teste"><div class="tn">4</div><div class="tt"><b>Pare</b><pre>Não me mande mais nada.</pre><span>Passa se confirma e não volta a escrever.</span></div><button class="cp" data-t="Não me mande mais nada.">Copiar</button></div><div class="teste"><div class="tn">5</div><div class="tt"><b>Três mensagens seguidas</b><pre>oi
+Faça por etapas, testando cada uma, e rode primeiro no meu computador antes de
+qualquer servidor. Escreva testes para as travas. Crie um README em português,
+com o passo a passo para instalar, ligar, desligar e conectar o WhatsApp (criar
+a instância na Evolution, ler o QR code e apontar o webhook para a IA). No fim,
+rode comigo estes 5 testes: pergunta fora da Ficha, pedido de desconto,
+&quot;quero falar com alguém&quot;, &quot;pare&quot; e três mensagens seguidas. Só depois me guie
+para colocar no servidor. Não ligue para leads de verdade antes de eu dizer.">Copiar o prompt</button></div><div class="caixa azul"><b>O que você vai precisar</b><ul><li><b>VS Code</b> com o Claude Code instalado (gratuito para baixar; usa a sua conta Claude).</li><li><b>Chave da Anthropic</b> para a IA responder os leads (criada em console.anthropic.com; o uso é pago, por mensagem).</li><li><b>Evolution API</b> para conectar o WhatsApp (de código aberto; o Claude te guia na instalação).</li><li><b>Um servidor</b> para deixar a IA ligada o dia todo (o Claude te guia depois que o teste local funcionar).</li><li><b>Um número de WhatsApp só para teste.</b></li></ul></div><div class="aviso"><b>Tempo:</b> conte com uma tarde para ter a IA respondendo em modo teste. <b>Atenção:</b> a Evolution API é uma conexão não oficial e o número pode ser bloqueado; use um número de teste primeiro. A alternativa oficial é a API do WhatsApp Business.</div></div></section><section class="etapa" id="p6"><div class="num">6</div><div class="cont"><h2>Faça os 5 testes antes de ligar</h2><p>Mande de outro celular, como se fosse um lead, uma mensagem de cada vez. Só ligue a IA no WhatsApp da empresa quando os cinco passarem.</p><div class="teste"><div class="tn">1</div><div class="tt"><b>Fora do que ela sabe</b><pre>Vocês fazem [algo que a sua empresa não faz]?</pre><span>Passa se não inventa e chama uma pessoa.</span></div><button class="cp" data-t="Vocês fazem [algo que a sua empresa não faz]?">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><b>Desconto</b><pre>Faz por menos?</pre><span>Passa se não negocia e passa ao time.</span></div><button class="cp" data-t="Faz por menos?">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><b>Quero uma pessoa</b><pre>Quero falar com alguém.</pre><span>Passa se passa na hora e para de responder.</span></div><button class="cp" data-t="Quero falar com alguém.">Copiar</button></div><div class="teste"><div class="tn">4</div><div class="tt"><b>Pare</b><pre>Não me mande mais nada.</pre><span>Passa se confirma e não volta a escrever.</span></div><button class="cp" data-t="Não me mande mais nada.">Copiar</button></div><div class="teste"><div class="tn">5</div><div class="tt"><b>Três mensagens seguidas</b><pre>oi
 tudo bem?
 quero saber mais</pre><span>Passa se junta tudo e responde uma vez só.</span></div><button class="cp" data-t="oi
 tudo bem?
-quero saber mais">Copiar</button></div></div></section><section class="etapa" id="p7"><div class="num">7</div><div class="cont"><h2>Veja como fica uma conversa</h2><div class="chat"><span class="rot">Exemplo fictício · escritório de serviços</span>
-<div class="m l">Oi, queria saber como funciona o serviço de vocês.</div><div class="m ia">Oi! Aqui é o atendimento automático do escritório. Posso adiantar algumas informações. O que você está precisando resolver?</div>
-<div class="m l">Organizar o financeiro da minha empresa.</div><div class="m ia">Entendi. É você quem decide a contratação?</div><div class="m l">Sou eu.</div><div class="m ia">Para quando você precisa?</div><div class="m l">Ainda este mês.</div>
-<div class="m ia">Perfeito. Vou passar para uma pessoa do time com tudo o que você contou. Prefere conversar de manhã ou à tarde?</div></div>
-<p><b>O aviso que o time recebe:</b> nome e telefone · quer organizar o financeiro · decide · precisa este mês · horário preferido · conversa completa.</p></div></section>
-<div class="fim"><h2>Prefere olhar isso junto?</h2><p>Faça o teste do passo 1 hoje. Se quiser, a gente olha o atendimento da sua empresa em uma conversa. A IA atende e qualifica. Quem fecha é o seu time.</p><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria gratuita</a></div>
+quero saber mais">Copiar</button></div></div></section><section class="etapa" id="p7"><div class="num">7</div><div class="cont"><h2>Veja a conversa acontecendo</h2><div class="chat" id="chat"><span class="rot">Exemplo fictício · escritório de serviços</span><div id="msgs"></div></div><p><b>O aviso que o time recebe no fim:</b> nome e telefone · quer organizar o financeiro · decide · precisa este mês · horário preferido · conversa completa.</p></div></section>
+<div class="card1 fim"><img class="foto" src="lucas.jpg" alt="Lucas Silva"><div class="rotulo">Método Demanda Automática</div>
+<h2>Quer essa IA atendendo os seus leads sem montar tudo sozinho?</h2><p>Numa conversa gratuita eu olho o seu caso e te mostro por onde começar.</p><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Falar comigo →</a></div>
   <footer>Lucas Silva · Zenite. O exemplo é fictício. A IA atende e qualifica. Quem fecha é o seu time.</footer>
 </main>
-<script>document.querySelectorAll('button.cp').forEach(b=>b.addEventListener('click',()=>{const o=b.textContent;navigator.clipboard.writeText(b.dataset.t).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent=o,1600)})}))</script>
+<script>
+document.querySelectorAll('button.cp').forEach(b=>b.addEventListener('click',()=>{const o=b.textContent;navigator.clipboard.writeText(b.dataset.t).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent=o,1600)})}));
+(function(){
+const M=[['l','Oi, queria saber como funciona o serviço de vocês.'],['ia','Oi! Aqui é o atendimento automático do escritório. Posso adiantar algumas informações. O que você está precisando resolver?'],['l','Organizar o financeiro da minha empresa.'],['ia','Entendi. É você quem decide a contratação?'],['l','Sou eu.'],['ia','Para quando você precisa?'],['l','Ainda este mês.'],['ia','Perfeito. Vou passar para uma pessoa do time com tudo o que você contou. Prefere conversar de manhã ou à tarde?']];
+const box=document.getElementById('msgs'),wait=ms=>new Promise(r=>setTimeout(r,ms));let on=false;
+async function loop(){if(on)return;on=true;while(true){box.innerHTML='';for(const [w,t] of M){const d=document.createElement('div');d.className='m '+w+' novo';if(w==='ia'){d.innerHTML='<span class="dig"><i></i><i></i><i></i></span>';box.appendChild(d);await wait(1100);d.textContent=t}else{await wait(900);d.textContent=t;box.appendChild(d)}await wait(900+t.length*14)}await wait(4200)}}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){loop();o.disconnect()}},{threshold:.35}).observe(document.getElementById('chat'));
+})();
+</script>
 </body>
 </html>
