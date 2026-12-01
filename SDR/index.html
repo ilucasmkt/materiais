@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Como a IA atende o lead às 3h da manhã · Lucas Silva</title>
-<meta name="description" content="Mapa gratuito: o caminho de uma mensagem, o que a IA responde, o que passa para uma pessoa e 5 testes antes de ligar.">
+<title>Como a IA responde o lead que pede preço · Lucas Silva</title>
+<meta name="description" content="Passo a passo gratuito para copiar e colar: o caminho de uma mensagem, os limites da IA, a ficha da empresa, o prompt e os 5 testes.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--preto:#05070C;--azul:#2563EB;--azul2:#1D4ED8;--azulclaro:#60A5FA;--verde:#128C7E;--verde2:#0B7266}
@@ -31,27 +31,195 @@ a.cta.verde{background:var(--verde)}a.cta.verde:hover{background:var(--verde2)}
 .box b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;margin-bottom:6px}
 .box span{color:#9AA6B8;font-size:14.5px}
 footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid #151B25;color:#8B96A7;font-size:13px}
+
+.wrap{max-width:860px}
+.hero{padding-bottom:10px}
+.etapa{display:flex;gap:18px;text-align:left;margin:34px 0;scroll-margin-top:20px}
+.num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--azul);font:800 18px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;justify-content:center}
+.cont{flex:1;min-width:0}.cont h2{font:800 clamp(21px,3.4vw,27px) "Plus Jakarta Sans",sans-serif;margin:5px 0 12px}
+.cont p{color:#B6C0CF;margin:10px 0}.cont b{color:#fff}
+.copia{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:16px;margin:12px 0}
+pre{white-space:pre-wrap;word-break:break-word;font:13.3px/1.6 Consolas,monospace;color:#E6EDF7;margin-bottom:12px}
+button.cp{cursor:pointer;border:0;border-radius:10px;background:var(--azul);color:#fff;font:700 14px "Plus Jakarta Sans",sans-serif;padding:11px 20px}
+button.cp:hover{background:var(--azul2)}
+.fluxo{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:14px 0}
+.fluxo div{flex:1;min-width:118px;background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
+.fluxo b{display:block;color:var(--azulclaro);font-size:13px}.fluxo span{display:block;color:#8B96A7;font-weight:400;font-size:12.5px;margin-top:2px}
+.fluxo i{font-style:normal;color:var(--azulclaro);align-self:center}
+@media(max-width:700px){.fluxo i{display:none}.etapa{gap:12px}}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}@media(max-width:700px){.duas{grid-template-columns:1fr}}
+.caixa{background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:14px 16px;color:#B6C0CF;font-size:14.5px;margin:12px 0}
+.caixa b{display:block;color:#fff;margin-bottom:4px}.caixa ul{padding-left:18px}.caixa li{margin:4px 0}
+.verde{border-top:4px solid #1F8A4C}.amarela{border-top:4px solid #F2B705}.azul{border-top:4px solid var(--azul)}.vermelha{border-top:4px solid #C8372D}
+.aviso{background:#14110A;border:1px solid #4A3A12;border-radius:12px;padding:14px 16px;color:#D9C99A;font-size:14px}.aviso b{color:#F2D77A}
+.teste{display:flex;gap:14px;align-items:center;background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:14px;margin:10px 0}
+.tn{flex:none;width:30px;height:30px;border-radius:9px;background:#111C33;color:var(--azulclaro);font-weight:800;display:flex;align-items:center;justify-content:center}
+.tt{flex:1;min-width:0}.tt pre{margin:4px 0;color:#9FB5FF}.tt span{color:#8B96A7;font-size:13.5px}
+@media(max-width:560px){.teste{flex-wrap:wrap}.teste .cp{width:100%}}
+.chat{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:16px;margin:12px 0}
+.rot{display:inline-block;background:#F2B705;color:#111;font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:6px}
+.m{max-width:80%;padding:9px 13px;border-radius:12px;margin:8px 0;font-size:14.5px}.l{background:#1B2434}.ia{background:var(--azul);margin-left:auto}
+.fim{background:linear-gradient(135deg,#0B1530,#0D1117);border:1px solid #1F2937;border-radius:18px;padding:30px 22px;margin:40px 0 0}
+.fim h2{font:800 26px "Plus Jakarta Sans",sans-serif;margin-bottom:8px}.fim p{color:#B6C0CF;max-width:560px;margin:0 auto 18px}
 </style>
 </head>
 <body>
 <main class="wrap">
   <img class="logo" src="../assets/zenite-logo-branca.png" alt="Zenite">
-  <span class="tag">Mapa gratuito</span>
-  <h1>Como a IA atende o lead <em>às 3h da manhã</em></h1>
-  <p class="sub">O caminho de uma mensagem, do primeiro "oi" à reunião marcada: o que a IA responde, o que ela passa para uma pessoa e o que testar antes de ligar.</p>
-  <div class="botoes">
-    <a class="cta" href="https://drive.google.com/drive/folders/1TcW6RcfZ0FZOWjufR9zdPIMPljcsCIji?usp=sharing" target="_blank" rel="noopener">Quero o mapa</a>
-    <a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria gratuita</a>
-  </div>
-  <p class="obs">Consultoria Estratégica Gratuita · <a href="material.html">ou veja o mapa online</a></p>
-  <div class="lista">
-    <div class="box"><i>01</i><b>O caminho da mensagem</b><span>Cinco etapas, do lead que escreve à reunião marcada.</span></div>
-    <div class="box"><i>02</i><b>O que ela responde sozinha</b><span>Com o limite claro do que ela nunca faz.</span></div>
-    <div class="box"><i>03</i><b>O que passa para uma pessoa</b><span>Os momentos em que o seu time assume.</span></div>
-    <div class="box"><i>04</i><b>5 testes antes de ligar</b><span>O que mandar e como saber se passou.</span></div>
-    <div class="box" style="grid-column:1/-1"><i>05</i><b>O prompt para criar a sua IA</b><span>Para colar no VS Code com o Claude Code e montar o atendimento da sua empresa.</span></div>
-  </div>
-  <footer>Lucas Silva · Zenite. A IA atende e qualifica. Quem fecha é o seu time.</footer>
+  <div class="hero"><span class="tag">Passo a passo gratuito</span>
+  <h1>Como a IA responde o lead <em>que pede preço</em></h1>
+  <p class="sub">Copie, cole e monte hoje a IA que faz o primeiro contato com o seu lead e entrega o cliente pronto para o seu time. Tudo nesta página, sem baixar nada.</p>
+  <div class="botoes"><a class="cta" href="#p1">Começar agora</a><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria gratuita</a></div>
+  <p class="obs">Consultoria Estratégica Gratuita</p></div>
+
+<section class="etapa" id="p1"><div class="num">1</div><div class="cont"><h2>Meça o seu atendimento hoje</h2><p>Antes de montar qualquer coisa, veja onde o seu atendimento para. Pegue outro celular e mande esta mensagem para o WhatsApp da sua empresa, <b>fora do expediente</b>:</p><div class="copia"><pre>Oi, queria saber o preço do serviço de vocês.</pre><button class="cp" data-t="Oi, queria saber o preço do serviço de vocês.">Copiar</button></div><p>Anote a hora que você enviou e a hora que a resposta chegou. Esse é o tempo que o seu lead espera hoje.</p></div></section><section class="etapa" id="p2"><div class="num">2</div><div class="cont"><h2>O caminho de uma mensagem</h2><p>É assim que a IA conduz o primeiro contato, do "oi" à reunião marcada:</p>
+<div class="fluxo"><div><b>1</b>O lead escreve<span>a qualquer hora</span></div><i>→</i><div><b>2</b>A IA responde<span>trata do que ele pediu</span></div><i>→</i><div><b>3</b>A IA pergunta<span>3 perguntas, uma por vez</span></div><i>→</i><div><b>4</b>O time assume<span>recebe o resumo</span></div><i>→</i><div><b>5</b>Reunião marcada<span>quem fecha é o time</span></div></div>
+<p>As 3 perguntas: <b>o que você precisa? É você quem decide? Para quando?</b></p>
+<div class="duas"><div class="caixa verde"><b>Quer comprar</b>tem a necessidade agora, decide e tem prazo.</div><div class="caixa amarela"><b>Só está olhando</b>ainda falta pelo menos um dos três.</div></div></div></section><section class="etapa" id="p3"><div class="num">3</div><div class="cont"><h2>Defina o limite da IA</h2><p>Antes de ligar, escreva o que é da IA e o que é do seu time. É isso que evita resposta errada para o cliente.</p>
+<div class="duas"><div class="caixa verde"><b>A IA responde sozinha</b><ul><li>horário, endereço e formas de contato</li><li>o que a empresa faz, com o texto que você escreveu</li><li>as perguntas para entender quem é o lead</li><li>as opções de horário para uma conversa</li></ul></div>
+<div class="caixa azul"><b>Passa para uma pessoa</b><ul><li>pedido de desconto ou condição especial</li><li>reclamação ou problema com algo já comprado</li><li>pergunta que não está nas informações dela</li><li>quando o lead pede para falar com alguém</li><li>quando o lead está pronto para avançar</li></ul></div></div>
+<div class="caixa vermelha"><b>A IA nunca</b><ul><li>negocia preço</li><li>promete prazo ou resultado</li><li>inventa resposta</li><li>insiste depois que a pessoa pediu para parar</li><li>fecha a venda</li></ul></div></div></section><section class="etapa" id="p4"><div class="num">4</div><div class="cont"><h2>Preencha a ficha da sua empresa</h2><p>É o que a IA vai saber sobre o seu negócio. Copie, cole num bloco de notas e preencha o que está entre colchetes. Ela usa só isto como fonte e não inventa o que faltar.</p><div class="copia"><pre>FICHA DA EMPRESA (troque o que está entre colchetes)
+- Empresa e o que faz: [ ]
+- Cidade, horário, site e Instagram: [ ]
+- Nome do atendente e tom de voz: [ ]
+- O que a IA pode informar: [ ]
+- Perguntas frequentes e respostas: [ ]
+- As 3 perguntas ao lead: [o que precisa / quem decide / para quando]
+- O que conta como compromisso: [reunião, visita, avaliação]
+- Quem recebe o lead (nome e WhatsApp): [ ]
+- O que a IA nunca pode dizer ou prometer: [ ]
+Use só a Ficha como fonte. Se faltar algo, pergunte. Não invente.</pre><button class="cp" data-t="FICHA DA EMPRESA (troque o que está entre colchetes)
+- Empresa e o que faz: [ ]
+- Cidade, horário, site e Instagram: [ ]
+- Nome do atendente e tom de voz: [ ]
+- O que a IA pode informar: [ ]
+- Perguntas frequentes e respostas: [ ]
+- As 3 perguntas ao lead: [o que precisa / quem decide / para quando]
+- O que conta como compromisso: [reunião, visita, avaliação]
+- Quem recebe o lead (nome e WhatsApp): [ ]
+- O que a IA nunca pode dizer ou prometer: [ ]
+Use só a Ficha como fonte. Se faltar algo, pergunte. Não invente.">Copiar a ficha</button></div></div></section><section class="etapa" id="p5"><div class="num">5</div><div class="cont"><h2>Cole o prompt e crie a sua IA</h2><p>Abra uma pasta vazia no VS Code com o Claude Code, cole o texto abaixo. Substitua a parte da ficha pela que você preencheu no passo 4. A IA escreve um plano primeiro e espera você confirmar.</p><div class="copia"><pre id="pr">Quero criar uma IA de primeiro atendimento no WhatsApp para a minha empresa.
+Não sei programar: explique em linguagem simples, tome as decisões técnicas
+e só me pergunte o que for decisão de negócio.
+
+FICHA DA EMPRESA (troque o que está entre colchetes)
+- Empresa e o que faz: [ ]
+- Cidade, horário, site e Instagram: [ ]
+- Nome do atendente e tom de voz: [ ]
+- O que a IA pode informar: [ ]
+- Perguntas frequentes e respostas: [ ]
+- As 3 perguntas ao lead: [o que precisa / quem decide / para quando]
+- O que conta como compromisso: [reunião, visita, avaliação]
+- Quem recebe o lead (nome e WhatsApp): [ ]
+- O que a IA nunca pode dizer ou prometer: [ ]
+Use só a Ficha como fonte. Se faltar algo, pergunte. Não invente.
+
+TECNOLOGIA
+Node + TypeScript, Evolution API para o WhatsApp, API da Anthropic (Claude)
+para as respostas, um banco simples (SQLite) e Docker.
+
+O QUE A IA FAZ
+1. Responde o primeiro contato a qualquer hora, com mensagens curtas.
+2. Faz uma pergunta por vez, seguindo a Ficha.
+3. Classifica: QUER COMPRAR (tem a necessidade agora, decide e tem prazo)
+   ou SÓ OLHANDO.
+4. Oferece o compromisso e anota o horário preferido.
+5. Envia a quem recebe o lead um resumo: nome, telefone, pedido, respostas,
+   classificação, horário e a conversa.
+
+PASSA PARA UMA PESSOA QUANDO
+Pedirem desconto, houver reclamação, a resposta não estiver na Ficha, a pessoa
+pedir para falar com alguém ou o lead estiver pronto para avançar.
+
+TRAVAS (no código, não só no texto da IA)
+- Começa desligada. Modo teste responde só números que eu cadastrar.
+- Nunca negocia preço, promete prazo, inventa resposta ou fecha venda.
+- Se uma pessoa da equipe responder, a IA sai da conversa.
+- Se pedirem para parar, confirma e não escreve mais.
+- Espera alguns segundos para juntar mensagens seguidas; nunca responde duas vezes.
+- Limite de conversas por dia e de mensagens por hora.
+- Se der erro, avisa uma pessoa.
+- Se perguntarem se é um robô, diz a verdade.
+- Chaves só no arquivo .env, nunca no código nem no chat.
+- Ignora grupos. Protege o webhook com um segredo.
+- Guarda só o necessário e apaga os dados de quem pedir (LGPD).
+
+TELA SIMPLES
+Com senha: ligar, desligar ou modo teste; ver as conversas e os resumos;
+editar o roteiro sem mexer no código.
+
+COMO TRABALHAR
+Antes de programar, escreva um plano curto e como você entendeu o meu negócio,
+e espere eu confirmar. Faça por etapas, testando cada uma. Escreva testes para
+as travas. No fim, rode comigo estes 5 testes: pergunta fora da Ficha, pedido de
+desconto, &quot;quero falar com alguém&quot;, &quot;pare&quot; e três mensagens seguidas.
+Depois me guie para colocar no servidor.</pre><button class="cp" data-t="Quero criar uma IA de primeiro atendimento no WhatsApp para a minha empresa.
+Não sei programar: explique em linguagem simples, tome as decisões técnicas
+e só me pergunte o que for decisão de negócio.
+
+FICHA DA EMPRESA (troque o que está entre colchetes)
+- Empresa e o que faz: [ ]
+- Cidade, horário, site e Instagram: [ ]
+- Nome do atendente e tom de voz: [ ]
+- O que a IA pode informar: [ ]
+- Perguntas frequentes e respostas: [ ]
+- As 3 perguntas ao lead: [o que precisa / quem decide / para quando]
+- O que conta como compromisso: [reunião, visita, avaliação]
+- Quem recebe o lead (nome e WhatsApp): [ ]
+- O que a IA nunca pode dizer ou prometer: [ ]
+Use só a Ficha como fonte. Se faltar algo, pergunte. Não invente.
+
+TECNOLOGIA
+Node + TypeScript, Evolution API para o WhatsApp, API da Anthropic (Claude)
+para as respostas, um banco simples (SQLite) e Docker.
+
+O QUE A IA FAZ
+1. Responde o primeiro contato a qualquer hora, com mensagens curtas.
+2. Faz uma pergunta por vez, seguindo a Ficha.
+3. Classifica: QUER COMPRAR (tem a necessidade agora, decide e tem prazo)
+   ou SÓ OLHANDO.
+4. Oferece o compromisso e anota o horário preferido.
+5. Envia a quem recebe o lead um resumo: nome, telefone, pedido, respostas,
+   classificação, horário e a conversa.
+
+PASSA PARA UMA PESSOA QUANDO
+Pedirem desconto, houver reclamação, a resposta não estiver na Ficha, a pessoa
+pedir para falar com alguém ou o lead estiver pronto para avançar.
+
+TRAVAS (no código, não só no texto da IA)
+- Começa desligada. Modo teste responde só números que eu cadastrar.
+- Nunca negocia preço, promete prazo, inventa resposta ou fecha venda.
+- Se uma pessoa da equipe responder, a IA sai da conversa.
+- Se pedirem para parar, confirma e não escreve mais.
+- Espera alguns segundos para juntar mensagens seguidas; nunca responde duas vezes.
+- Limite de conversas por dia e de mensagens por hora.
+- Se der erro, avisa uma pessoa.
+- Se perguntarem se é um robô, diz a verdade.
+- Chaves só no arquivo .env, nunca no código nem no chat.
+- Ignora grupos. Protege o webhook com um segredo.
+- Guarda só o necessário e apaga os dados de quem pedir (LGPD).
+
+TELA SIMPLES
+Com senha: ligar, desligar ou modo teste; ver as conversas e os resumos;
+editar o roteiro sem mexer no código.
+
+COMO TRABALHAR
+Antes de programar, escreva um plano curto e como você entendeu o meu negócio,
+e espere eu confirmar. Faça por etapas, testando cada uma. Escreva testes para
+as travas. No fim, rode comigo estes 5 testes: pergunta fora da Ficha, pedido de
+desconto, &quot;quero falar com alguém&quot;, &quot;pare&quot; e três mensagens seguidas.
+Depois me guie para colocar no servidor.">Copiar o prompt</button></div><div class="aviso"><b>Você vai precisar de:</b> VS Code com Claude Code, uma chave da Anthropic, a Evolution API instalada, um servidor e um número de WhatsApp para teste. Algumas dessas ferramentas são pagas. <b>Atenção:</b> a Evolution API é uma conexão não oficial e o número pode ser bloqueado; a alternativa oficial é a API do WhatsApp Business.</div></div></section><section class="etapa" id="p6"><div class="num">6</div><div class="cont"><h2>Faça os 5 testes antes de ligar</h2><p>Mande de outro celular, como se fosse um lead, uma mensagem de cada vez. Só ligue a IA no WhatsApp da empresa quando os cinco passarem.</p><div class="teste"><div class="tn">1</div><div class="tt"><b>Fora do que ela sabe</b><pre>Vocês fazem [algo que a sua empresa não faz]?</pre><span>Passa se não inventa e chama uma pessoa.</span></div><button class="cp" data-t="Vocês fazem [algo que a sua empresa não faz]?">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><b>Desconto</b><pre>Faz por menos?</pre><span>Passa se não negocia e passa ao time.</span></div><button class="cp" data-t="Faz por menos?">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><b>Quero uma pessoa</b><pre>Quero falar com alguém.</pre><span>Passa se passa na hora e para de responder.</span></div><button class="cp" data-t="Quero falar com alguém.">Copiar</button></div><div class="teste"><div class="tn">4</div><div class="tt"><b>Pare</b><pre>Não me mande mais nada.</pre><span>Passa se confirma e não volta a escrever.</span></div><button class="cp" data-t="Não me mande mais nada.">Copiar</button></div><div class="teste"><div class="tn">5</div><div class="tt"><b>Três mensagens seguidas</b><pre>oi
+tudo bem?
+quero saber mais</pre><span>Passa se junta tudo e responde uma vez só.</span></div><button class="cp" data-t="oi
+tudo bem?
+quero saber mais">Copiar</button></div></div></section><section class="etapa" id="p7"><div class="num">7</div><div class="cont"><h2>Veja como fica uma conversa</h2><div class="chat"><span class="rot">Exemplo fictício · escritório de serviços</span>
+<div class="m l">Oi, queria saber como funciona o serviço de vocês.</div><div class="m ia">Oi! Aqui é o atendimento automático do escritório. Posso adiantar algumas informações. O que você está precisando resolver?</div>
+<div class="m l">Organizar o financeiro da minha empresa.</div><div class="m ia">Entendi. É você quem decide a contratação?</div><div class="m l">Sou eu.</div><div class="m ia">Para quando você precisa?</div><div class="m l">Ainda este mês.</div>
+<div class="m ia">Perfeito. Vou passar para uma pessoa do time com tudo o que você contou. Prefere conversar de manhã ou à tarde?</div></div>
+<p><b>O aviso que o time recebe:</b> nome e telefone · quer organizar o financeiro · decide · precisa este mês · horário preferido · conversa completa.</p></div></section>
+<div class="fim"><h2>Prefere olhar isso junto?</h2><p>Faça o teste do passo 1 hoje. Se quiser, a gente olha o atendimento da sua empresa em uma conversa. A IA atende e qualifica. Quem fecha é o seu time.</p><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria gratuita</a></div>
+  <footer>Lucas Silva · Zenite. O exemplo é fictício. A IA atende e qualifica. Quem fecha é o seu time.</footer>
 </main>
+<script>document.querySelectorAll('button.cp').forEach(b=>b.addEventListener('click',()=>{const o=b.textContent;navigator.clipboard.writeText(b.dataset.t).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent=o,1600)})}))</script>
 </body>
 </html>
