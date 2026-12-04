@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10 comandos para o Claude no seu comercial · Lucas Silva</title>
-<meta name="description" content="Kit gratuito com 10 comandos para prospectar, atender, qualificar e preparar reuniões.">
+<title>10 comandos para o seu time parar de vender no improviso · Lucas Silva</title>
+<meta name="description" content="Material gratuito: 10 comandos prontos para copiar e usar no Claude, da pesquisa antes da primeira mensagem até a reunião.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--preto:#05070C;--azul:#2563EB;--azul2:#1D4ED8;--azulclaro:#60A5FA;--verde:#128C7E;--verde2:#0B7266}
@@ -31,32 +31,125 @@ a.cta.verde{background:var(--verde)}a.cta.verde:hover{background:var(--verde2)}
 .box b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;margin-bottom:6px}
 .box span{color:#9AA6B8;font-size:14.5px}
 footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid #151B25;color:#8B96A7;font-size:13px}
-</style>
+
+.wrap{max-width:860px}
+.card1{background:radial-gradient(ellipse at 50% 0,#0F2A5C 0,#070B14 62%);border:1px solid #1D3B7A;border-radius:22px;padding:30px 22px 34px;margin:6px 0 10px}
+.foto{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--azul);display:block;margin:0 auto 14px}
+.rotulo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azulclaro);font-weight:700}
+.card1 .sub{margin-bottom:0}
+.fim{margin-top:44px}.fim p{margin:10px auto 20px}
+.dig i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#fff;opacity:.5;animation:pul 1s infinite}.dig i:nth-child(2){animation-delay:.2s}.dig i:nth-child(3){animation-delay:.4s}
+@keyframes pul{50%{opacity:1;transform:translateY(-2px)}}
+.novo{animation:ent .35s ease}@keyframes ent{from{opacity:0;transform:translateY(8px)}}
+#msgs{min-height:420px}
+.etapa{display:flex;gap:18px;text-align:left;margin:34px 0;scroll-margin-top:20px}
+.num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--azul);font:800 18px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;justify-content:center}
+.cont{flex:1;min-width:0}.cont h2{font:800 clamp(21px,3.4vw,27px) "Plus Jakarta Sans",sans-serif;margin:5px 0 12px}
+.cont p{color:#B6C0CF;margin:10px 0}.cont b{color:#fff}
+.copia{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:16px;margin:12px 0}
+pre{white-space:pre-wrap;word-break:break-word;font:13.3px/1.6 Consolas,monospace;color:#E6EDF7;margin-bottom:12px}
+button.cp{cursor:pointer;border:0;border-radius:10px;background:var(--azul);color:#fff;font:700 14px "Plus Jakarta Sans",sans-serif;padding:11px 20px}
+button.cp:hover{background:var(--azul2)}
+.fluxo{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:14px 0}
+.fluxo div{flex:1;min-width:118px;background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
+.fluxo b{display:block;color:var(--azulclaro);font-size:13px}.fluxo span{display:block;color:#8B96A7;font-weight:400;font-size:12.5px;margin-top:2px}
+.fluxo i{font-style:normal;color:var(--azulclaro);align-self:center}
+@media(max-width:700px){.fluxo i{display:none}.etapa{gap:12px}}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}@media(max-width:700px){.duas{grid-template-columns:1fr}}
+.caixa{background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:14px 16px;color:#B6C0CF;font-size:14.5px;margin:12px 0}
+.caixa li b{display:inline;margin:0}.caixa b{display:block;color:#fff;margin-bottom:4px}.caixa ul{padding-left:18px}.caixa li{margin:4px 0}
+.verde{border-top:4px solid #1F8A4C}.amarela{border-top:4px solid #F2B705}.azul{border-top:4px solid var(--azul)}.vermelha{border-top:4px solid #C8372D}
+.aviso{background:#14110A;border:1px solid #4A3A12;border-radius:12px;padding:14px 16px;color:#D9C99A;font-size:14px}.aviso b{color:#F2D77A}
+.teste{display:flex;gap:14px;align-items:center;background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:14px;margin:10px 0}
+.tn{flex:none;width:30px;height:30px;border-radius:9px;background:#111C33;color:var(--azulclaro);font-weight:800;display:flex;align-items:center;justify-content:center}
+.tt{flex:1;min-width:0}.tt pre{margin:4px 0;color:#9FB5FF}.tt span{color:#8B96A7;font-size:13.5px}
+@media(max-width:560px){.teste{flex-wrap:wrap}.teste .cp{width:100%}}
+.chat{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:16px;margin:12px 0}
+.rot{display:inline-block;background:#F2B705;color:#111;font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:6px}
+.m{max-width:80%;padding:9px 13px;border-radius:12px;margin:8px 0;font-size:14.5px}.l{background:#1B2434}.ia{background:var(--azul);margin-left:auto}
+.fim{background:linear-gradient(135deg,#0B1530,#0D1117);border:1px solid #1F2937;border-radius:18px;padding:30px 22px;margin:40px 0 0}
+.fim h2{font:800 26px "Plus Jakarta Sans",sans-serif;margin-bottom:8px}.fim p{color:#B6C0CF;max-width:560px;margin:0 auto 18px}
+
+#msgs{min-height:380px}</style>
 </head>
 <body>
 <main class="wrap">
   <img class="logo" src="../assets/zenite-logo-branca.png" alt="Zenite">
-  <span class="tag">Kit gratuito</span>
-  <h1><em>10 comandos</em> para o Claude no seu comercial</h1>
-  <p class="sub">Da pesquisa antes da primeira mensagem até a reunião: textos prontos para copiar, com o que trocar e o resultado esperado de cada um.</p>
-  <div class="botoes">
-    <a class="cta" href="10-comandos-claude-comercial.pdf" download>Quero o kit</a>
-    <a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Agendar consultoria gratuita</a>
-  </div>
-  <p class="obs">Consultoria Estratégica Gratuita · <a href="material.html">ou copie os comandos online</a></p>
-  <div class="lista">
-    <div class="box"><i>01</i><b>Pesquisar a empresa e o decisor</b><span>Antes da primeira mensagem.</span></div>
-    <div class="box"><i>02</i><b>Escrever a abordagem sem cara de IA</b><span>Na primeira mensagem.</span></div>
-    <div class="box"><i>03</i><b>Qualificar o lead com 3 perguntas</b><span>Quando o lead chama e você não sabe se vale o tempo.</span></div>
-    <div class="box"><i>04</i><b>Montar o follow-up de 7 dias</b><span>Quando o lead para de responder.</span></div>
-    <div class="box"><i>05</i><b>Dar nota para uma conversa de WhatsApp</b><span>Na revisão da semana com o time.</span></div>
-    <div class="box"><i>06</i><b>Preparar a reunião antes de entrar</b><span>No dia anterior à reunião.</span></div>
-    <div class="box"><i>07</i><b>Responder &quot;está caro&quot; e &quot;vou pensar&quot;</b><span>Quando a venda trava.</span></div>
-    <div class="box"><i>08</i><b>Resumir a conversa para o CRM ou a planilha</b><span>Antes de passar o lead para alguém.</span></div>
-    <div class="box"><i>09</i><b>Reativar um lead antigo</b><span>Com contatos que já falaram com você.</span></div>
-    <div class="box"><i>10</i><b>Escolher quem chamar primeiro hoje</b><span>No começo do dia.</span></div>
-  </div>
-  <footer>Lucas Silva · Zenite. A IA ajuda. Quem fecha é o seu time.</footer>
+  <div class="card1"><div class="rotulo">Material gratuito</div>
+  <h1>10 comandos para o seu time parar de vender <em>no improviso</em></h1>
+  <p class="sub">Copie, cole no Claude e adapte. Da pesquisa antes da primeira mensagem até a reunião, para o lead ter motivo para responder.</p></div>
+<section class="etapa" id="p→"><div class="num">→</div><div class="cont"><h2>Como usar em 3 passos</h2><ul><li>Escolha o comando da tarefa que está na sua frente.</li><li>Troque tudo o que está entre [COLCHETES] pelos dados da sua empresa.</li><li>Cole no Claude, compare com o resultado esperado e revise antes de enviar.</li></ul><div class="aviso"><b>Cuidado:</b> Antes de colar uma conversa ou lista, apague telefones, documentos e sobrenomes dos seus clientes.</div><p style="margin-top:14px"><b>O caminho:</b> Pesquisa → Abordagem → Qualificação → Follow-up → Reunião.</p></div></section><section class="etapa" id="p1"><div class="num">1</div><div class="cont"><h2>Pesquisar a empresa e o decisor</h2><p>Antes da primeira mensagem.</p><div class="copia"><pre>Eu vendo [O QUE VOCÊ VENDE] para [TIPO DE CLIENTE].
+Abaixo está o que copiei do site e do perfil de uma empresa.
+Me entregue: o que ela faz em 2 linhas; quem provavelmente decide essa compra; 3 sinais de que ela pode precisar do que eu vendo; 2 perguntas para eu confirmar.
+Use só o que está no texto. O que for suposição, escreva &quot;suposição&quot;.
+Texto: [COLE AQUI]</pre><button class="cp" data-t="Eu vendo [O QUE VOCÊ VENDE] para [TIPO DE CLIENTE].
+Abaixo está o que copiei do site e do perfil de uma empresa.
+Me entregue: o que ela faz em 2 linhas; quem provavelmente decide essa compra; 3 sinais de que ela pode precisar do que eu vendo; 2 perguntas para eu confirmar.
+Use só o que está no texto. O que for suposição, escreva &quot;suposição&quot;.
+Texto: [COLE AQUI]">Copiar o comando</button></div><p><b>Você troca:</b> o que você vende e o texto que você copiou do site ou do perfil da empresa.</p><div class="caixa verde"><b>Resultado esperado</b>Um resumo curto, com o que é fato separado do que é suposição.</div></div></section><section class="etapa" id="p2"><div class="num">2</div><div class="cont"><h2>Escrever a abordagem sem cara de IA</h2><p>Na primeira mensagem.</p><div class="copia"><pre>Escreva uma primeira mensagem de WhatsApp para [NOME], da empresa [EMPRESA].
+O fato real que me fez escrever: [O QUE VOCÊ VIU].
+Eu ajudo [TIPO DE CLIENTE] a [RESULTADO QUE VOCÊ ENTREGA].
+Regras: no máximo 4 linhas, uma pergunta só, sem elogio vazio, sem &quot;espero que esteja bem&quot;, sem apresentar preço, do jeito que uma pessoa fala.
+Me dê 3 versões diferentes.</pre><button class="cp" data-t="Escreva uma primeira mensagem de WhatsApp para [NOME], da empresa [EMPRESA].
+O fato real que me fez escrever: [O QUE VOCÊ VIU].
+Eu ajudo [TIPO DE CLIENTE] a [RESULTADO QUE VOCÊ ENTREGA].
+Regras: no máximo 4 linhas, uma pergunta só, sem elogio vazio, sem &quot;espero que esteja bem&quot;, sem apresentar preço, do jeito que uma pessoa fala.
+Me dê 3 versões diferentes.">Copiar o comando</button></div><p><b>Você troca:</b> o nome da pessoa e o fato que você viu sobre ela.</p><div class="caixa verde"><b>Resultado esperado</b>Três mensagens curtas, cada uma terminando em uma pergunta fácil de responder.</div></div></section><section class="etapa" id="p3"><div class="num">3</div><div class="cont"><h2>Qualificar o lead com 3 perguntas</h2><p>Quando o lead chama e você não sabe se vale o tempo.</p><div class="copia"><pre>Eu vendo [O QUE VOCÊ VENDE]. Quem compra de mim costuma ser [PERFIL].
+Crie 3 perguntas para descobrir: o que a pessoa precisa, se é ela quem decide e para quando.
+Uma frase cada, em tom de conversa, não de formulário.
+Depois diga que resposta indica &quot;quer comprar&quot; e que resposta indica &quot;só está olhando&quot;.</pre><button class="cp" data-t="Eu vendo [O QUE VOCÊ VENDE]. Quem compra de mim costuma ser [PERFIL].
+Crie 3 perguntas para descobrir: o que a pessoa precisa, se é ela quem decide e para quando.
+Uma frase cada, em tom de conversa, não de formulário.
+Depois diga que resposta indica &quot;quer comprar&quot; e que resposta indica &quot;só está olhando&quot;.">Copiar o comando</button></div><p><b>Você troca:</b> o que você vende e quem costuma comprar.</p><div class="caixa verde"><b>Resultado esperado</b>3 perguntas prontas e uma regra clara para separar quem quer comprar de quem está olhando.</div></div></section><section class="etapa" id="p4"><div class="num">4</div><div class="cont"><h2>Montar o follow-up de 7 dias</h2><p>Quando o lead para de responder.</p><div class="copia"><pre>Um lead pediu [O QUE ELE PEDIU] e parou de responder depois de [ONDE PAROU].
+Monte 5 mensagens para os dias 0, 1, 3, 5 e 7.
+Cada uma precisa trazer algo novo (uma dúvida respondida, uma informação útil ou uma escolha simples). Nada de &quot;e aí, viu minha mensagem?&quot;.
+No máximo 3 linhas cada. A do dia 7 encerra com educação e deixa a porta aberta.</pre><button class="cp" data-t="Um lead pediu [O QUE ELE PEDIU] e parou de responder depois de [ONDE PAROU].
+Monte 5 mensagens para os dias 0, 1, 3, 5 e 7.
+Cada uma precisa trazer algo novo (uma dúvida respondida, uma informação útil ou uma escolha simples). Nada de &quot;e aí, viu minha mensagem?&quot;.
+No máximo 3 linhas cada. A do dia 7 encerra com educação e deixa a porta aberta.">Copiar o comando</button></div><p><b>Você troca:</b> o que ele pediu e onde a conversa parou.</p><div class="caixa verde"><b>Resultado esperado</b>Cinco mensagens com datas, sem cobrança repetida, e um fim claro.</div></div></section><section class="etapa" id="p5"><div class="num">5</div><div class="cont"><h2>Dar nota para uma conversa de WhatsApp</h2><p>Na revisão da semana com o time.</p><div class="copia"><pre>Avalie a conversa abaixo, de 0 a 10, em: tempo de resposta, entendimento da necessidade, clareza e próximo passo marcado.
+Para cada item: a nota, a frase da conversa que justifica e como poderia ter sido escrita.
+No fim, diga a única coisa que o vendedor deve mudar primeiro.
+Não invente o que não está na conversa.
+Conversa: [COLE SEM NOMES E SEM TELEFONES]</pre><button class="cp" data-t="Avalie a conversa abaixo, de 0 a 10, em: tempo de resposta, entendimento da necessidade, clareza e próximo passo marcado.
+Para cada item: a nota, a frase da conversa que justifica e como poderia ter sido escrita.
+No fim, diga a única coisa que o vendedor deve mudar primeiro.
+Não invente o que não está na conversa.
+Conversa: [COLE SEM NOMES E SEM TELEFONES]">Copiar o comando</button></div><p><b>Você troca:</b> a conversa, sem nome e sem telefone.</p><div class="caixa verde"><b>Resultado esperado</b>Quatro notas com o trecho que explica cada uma e um único ponto para treinar.</div></div></section><section class="etapa" id="p6"><div class="num">6</div><div class="cont"><h2>Preparar a reunião antes de entrar</h2><p>No dia anterior à reunião.</p><div class="copia"><pre>Tenho uma reunião de [DURAÇÃO] com [CARGO] de uma empresa que [O QUE FAZ].
+O que já sei: [ANOTAÇÕES].
+Me entregue em uma página: o objetivo da reunião, 5 perguntas na ordem, 3 dúvidas que a pessoa pode ter e como responder com honestidade, e o próximo passo para propor no final.</pre><button class="cp" data-t="Tenho uma reunião de [DURAÇÃO] com [CARGO] de uma empresa que [O QUE FAZ].
+O que já sei: [ANOTAÇÕES].
+Me entregue em uma página: o objetivo da reunião, 5 perguntas na ordem, 3 dúvidas que a pessoa pode ter e como responder com honestidade, e o próximo passo para propor no final.">Copiar o comando</button></div><p><b>Você troca:</b> o que você já sabe sobre o lead.</p><div class="caixa verde"><b>Resultado esperado</b>Um roteiro de uma página que você lê em 5 minutos.</div></div></section><section class="etapa" id="p7"><div class="num">7</div><div class="cont"><h2>Responder &quot;está caro&quot; e &quot;vou pensar&quot;</h2><p>Quando a venda trava.</p><div class="copia"><pre>O lead respondeu: &quot;[FRASE DELE]&quot;.
+Minha proposta inclui: [O QUE INCLUI].
+Primeiro me diga 3 motivos que podem estar por trás dessa frase.
+Depois escreva uma resposta curta para cada motivo, começando por uma pergunta.
+Sem desconto, sem pressão e sem prometer o que não está na proposta.</pre><button class="cp" data-t="O lead respondeu: &quot;[FRASE DELE]&quot;.
+Minha proposta inclui: [O QUE INCLUI].
+Primeiro me diga 3 motivos que podem estar por trás dessa frase.
+Depois escreva uma resposta curta para cada motivo, começando por uma pergunta.
+Sem desconto, sem pressão e sem prometer o que não está na proposta.">Copiar o comando</button></div><p><b>Você troca:</b> a frase exata do lead e o que sua proposta inclui.</p><div class="caixa verde"><b>Resultado esperado</b>Os motivos prováveis e uma resposta para cada um, sem baixar o preço.</div></div></section><section class="etapa" id="p8"><div class="num">8</div><div class="cont"><h2>Resumir a conversa para o CRM ou a planilha</h2><p>Antes de passar o lead para alguém.</p><div class="copia"><pre>Resuma a conversa abaixo em campos: necessidade; quem decide; prazo; dúvidas em aberto; o que foi prometido; próximo passo e data.
+Se a informação não apareceu, escreva &quot;não informado&quot;. Não complete por conta própria.
+Conversa: [COLE AQUI]</pre><button class="cp" data-t="Resuma a conversa abaixo em campos: necessidade; quem decide; prazo; dúvidas em aberto; o que foi prometido; próximo passo e data.
+Se a informação não apareceu, escreva &quot;não informado&quot;. Não complete por conta própria.
+Conversa: [COLE AQUI]">Copiar o comando</button></div><p><b>Você troca:</b> a conversa, sem telefone.</p><div class="caixa verde"><b>Resultado esperado</b>Uma ficha curta que outra pessoa entende sem ler a conversa inteira.</div></div></section><section class="etapa" id="p9"><div class="num">9</div><div class="cont"><h2>Reativar um lead antigo</h2><p>Com contatos que já falaram com você.</p><div class="copia"><pre>Há [QUANTO TEMPO], uma pessoa se interessou por [O QUE] e não seguiu porque [MOTIVO, SE SOUBER].
+Hoje mudou isto: [NOVIDADE REAL].
+Escreva uma mensagem de até 3 linhas para retomar a conversa, com uma pergunta de sim ou não e uma forma simples de ela dizer que não quer mais receber.</pre><button class="cp" data-t="Há [QUANTO TEMPO], uma pessoa se interessou por [O QUE] e não seguiu porque [MOTIVO, SE SOUBER].
+Hoje mudou isto: [NOVIDADE REAL].
+Escreva uma mensagem de até 3 linhas para retomar a conversa, com uma pergunta de sim ou não e uma forma simples de ela dizer que não quer mais receber.">Copiar o comando</button></div><p><b>Você troca:</b> o que a pessoa pediu na época e o que mudou.</p><div class="caixa verde"><b>Resultado esperado</b>Uma mensagem leve, com motivo real para voltar e saída fácil para quem não quer.</div></div></section><section class="etapa" id="p10"><div class="num">10</div><div class="cont"><h2>Escolher quem chamar primeiro hoje</h2><p>No começo do dia.</p><div class="copia"><pre>Abaixo está a minha lista de leads em aberto, com a última interação de cada um.
+Ordene por quem devo chamar primeiro hoje, considerando: pediu algo e não teve resposta; tem prazo próximo; falou há pouco tempo.
+Para os 5 primeiros, diga o motivo e a próxima mensagem em 2 linhas.
+Lista: [COLE AQUI]</pre><button class="cp" data-t="Abaixo está a minha lista de leads em aberto, com a última interação de cada um.
+Ordene por quem devo chamar primeiro hoje, considerando: pediu algo e não teve resposta; tem prazo próximo; falou há pouco tempo.
+Para os 5 primeiros, diga o motivo e a próxima mensagem em 2 linhas.
+Lista: [COLE AQUI]">Copiar o comando</button></div><p><b>Você troca:</b> a sua lista de leads, só com o primeiro nome.</p><div class="caixa verde"><b>Resultado esperado</b>Uma fila com os 5 primeiros, o motivo de cada um e a mensagem pronta.</div></div></section><section class="etapa" id="p!"><div class="num">!</div><div class="cont"><h2>O que a IA pode e o que não pode fazer sozinha</h2><div class="duas"><div class="caixa verde"><b>Pode</b><ul><li>pesquisar e resumir o que você entregar</li><li>escrever rascunhos de mensagem</li><li>sugerir perguntas e roteiros</li><li>avaliar uma conversa</li><li>organizar a fila do dia</li></ul></div><div class="caixa vermelha"><b>Não pode</b><ul><li>saber o que você não contou</li><li>enviar sem alguém revisar</li><li>decidir desconto, prazo ou condição</li><li>garantir que a informação está certa</li><li>fechar a venda</li></ul></div></div></div></section><section class="etapa" id="p✓"><div class="num">✓</div><div class="cont"><h2>Por onde começar na semana</h2><ul><li>Segunda: Comando 10: quem chamar primeiro</li><li>Terça: Comandos 1 e 2: pesquisa e abordagem</li><li>Quarta: Comandos 3 e 8: qualificar e registrar</li><li>Quinta: Comandos 4 e 9: follow-up e reativação</li><li>Sexta: Comando 5: nota das conversas</li></ul></div></section><section class="etapa" id="p▶"><div class="num">▶</div><div class="cont"><h2>Veja um comando em ação</h2><div class="chat" id="chat"><span class="rot">Exemplo fictício · comando 03 · a resposta muda de uma vez para outra</span><div id="msgs"></div></div></div></section>
+<div class="card1 fim"><img class="foto" src="../SDR/lucas.jpg" alt="Lucas Silva"><div class="rotulo">Método Demanda Automática</div>
+<h2>Quer o comercial da sua empresa funcionando sem improviso?</h2><p>Numa conversa gratuita eu olho o seu caso e te mostro por onde começar.</p><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Falar comigo →</a></div>
+  <footer>Lucas Silva · Zenite. O exemplo é fictício. A IA prepara. Quem fecha é o seu time.</footer>
 </main>
+<script>
+document.querySelectorAll('button.cp').forEach(b=>b.addEventListener('click',()=>{const o=b.textContent;navigator.clipboard.writeText(b.dataset.t).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent=o,1600)})}));
+(function(){const M=[["l", "Eu vendo sistema de agendamento. Quem compra de mim costuma ser dono de clínica. Crie 3 perguntas para descobrir o que a pessoa precisa, se é ela quem decide e para quando."], ["ia", "\"O que está dando mais trabalho na sua agenda hoje?\""], ["ia", "\"Além de você, alguém participa dessa escolha?\""], ["ia", "\"Você quer resolver isso agora ou está planejando para mais para frente?\""], ["ia", "Quer comprar: tem o problema, decide e tem data. Só olhando: falta um dos três."]];const box=document.getElementById('msgs'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function loop(){while(true){box.innerHTML='';for(const [w,t] of M){const d=document.createElement('div');d.className='m '+w+' novo';if(w==='ia'){d.innerHTML='<span class="dig"><i></i><i></i><i></i></span>';box.appendChild(d);await wait(1000);d.textContent=t}else{d.textContent=t;box.appendChild(d)}await wait(900+t.length*12)}await wait(4200)}}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loop()}},{threshold:.3}).observe(document.getElementById('chat'))})();
+</script>
 </body>
 </html>
