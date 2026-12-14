@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O acordo do lead bom entre marketing e vendas · Lucas Silva</title>
+<meta name="description" content="Material gratuito: a ficha do lead bom, a tabela de pontos, o acordo de 1 página, a reunião semanal e os comandos do Claude.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#05070C;--azul:#2563EB;--azul2:#1D4ED8;--azulclaro:#60A5FA;--verde:#128C7E;--verde2:#0B7266}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--preto);color:#fff;line-height:1.6;position:relative;overflow-x:hidden}
+body::before{content:"";position:absolute;left:50%;top:-320px;width:900px;height:640px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(37,99,235,.32),transparent);pointer-events:none}
+.wrap{position:relative;max-width:880px;margin:0 auto;padding:0 22px;text-align:center}
+.logo{height:38px;margin:28px auto 22px;display:block}
+.tag{display:inline-block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--azulclaro);font-weight:600;border:1px solid rgba(96,165,250,.35);padding:5px 14px;border-radius:999px}
+h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin:22px 0 18px}
+h1 em{font-style:normal;color:var(--azulclaro)}
+.sub{font-size:clamp(17px,2.2vw,19px);color:#B6C0CF;max-width:660px;margin:0 auto}
+.botoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:32px 0 12px}
+a.cta{display:inline-block;min-width:290px;text-decoration:none;font:700 17px "Plus Jakarta Sans",Inter,sans-serif;color:#fff;background:var(--azul);border-radius:12px;padding:18px 28px}
+a.cta:hover{background:var(--azul2)}
+a.cta.verde{background:var(--verde)}a.cta.verde:hover{background:var(--verde2)}
+@media(max-width:640px){a.cta{width:100%;min-width:0}}
+.obs{font-size:13.5px;color:#8B96A7}
+.obs a{color:var(--azulclaro)}
+.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:52px 0 0;text-align:left}
+@media(max-width:700px){.lista{grid-template-columns:1fr}}
+.box{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:22px}
+.box i{display:block;font-style:normal;color:var(--azulclaro);font-weight:700;margin-bottom:10px}
+.box b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;margin-bottom:6px}
+.box span{color:#9AA6B8;font-size:14.5px}
+footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid #151B25;color:#8B96A7;font-size:13px}
+
+.wrap{max-width:860px}
+.card1{background:radial-gradient(ellipse at 50% 0,#0F2A5C 0,#070B14 62%);border:1px solid #1D3B7A;border-radius:22px;padding:30px 22px 34px;margin:6px 0 10px}
+.foto{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--azul);display:block;margin:0 auto 14px}
+.rotulo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azulclaro);font-weight:700}
+.card1 .sub{margin-bottom:0}
+.fim{margin-top:44px}.fim p{margin:10px auto 20px}
+.dig i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#fff;opacity:.5;animation:pul 1s infinite}.dig i:nth-child(2){animation-delay:.2s}.dig i:nth-child(3){animation-delay:.4s}
+@keyframes pul{50%{opacity:1;transform:translateY(-2px)}}
+.novo{animation:ent .35s ease}@keyframes ent{from{opacity:0;transform:translateY(8px)}}
+#msgs{min-height:420px}
+.etapa{display:flex;gap:18px;text-align:left;margin:34px 0;scroll-margin-top:20px}
+.num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--azul);font:800 18px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;justify-content:center}
+.cont{flex:1;min-width:0}.cont h2{font:800 clamp(21px,3.4vw,27px) "Plus Jakarta Sans",sans-serif;margin:5px 0 12px}
+.cont p{color:#B6C0CF;margin:10px 0}.cont b{color:#fff}
+.copia{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:16px;margin:12px 0}
+pre{white-space:pre-wrap;word-break:break-word;font:13.3px/1.6 Consolas,monospace;color:#E6EDF7;margin-bottom:12px}
+button.cp{cursor:pointer;border:0;border-radius:10px;background:var(--azul);color:#fff;font:700 14px "Plus Jakarta Sans",sans-serif;padding:11px 20px}
+button.cp:hover{background:var(--azul2)}
+.fluxo{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:14px 0}
+.fluxo div{flex:1;min-width:118px;background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
+.fluxo b{display:block;color:var(--azulclaro);font-size:13px}.fluxo span{display:block;color:#8B96A7;font-weight:400;font-size:12.5px;margin-top:2px}
+.fluxo i{font-style:normal;color:var(--azulclaro);align-self:center}
+@media(max-width:700px){.fluxo i{display:none}.etapa{gap:12px}}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}@media(max-width:700px){.duas{grid-template-columns:1fr}}
+.caixa{background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:14px 16px;color:#B6C0CF;font-size:14.5px;margin:12px 0}
+.caixa li b{display:inline;margin:0}.caixa b{display:block;color:#fff;margin-bottom:4px}.caixa ul{padding-left:18px}.caixa li{margin:4px 0}
+.verde{border-top:4px solid #1F8A4C}.amarela{border-top:4px solid #F2B705}.azul{border-top:4px solid var(--azul)}.vermelha{border-top:4px solid #C8372D}
+.aviso{background:#14110A;border:1px solid #4A3A12;border-radius:12px;padding:14px 16px;color:#D9C99A;font-size:14px}.aviso b{color:#F2D77A}
+.teste{display:flex;gap:14px;align-items:center;background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:14px;margin:10px 0}
+.tn{flex:none;width:30px;height:30px;border-radius:9px;background:#111C33;color:var(--azulclaro);font-weight:800;display:flex;align-items:center;justify-content:center}
+.tt{flex:1;min-width:0}.tt pre{margin:4px 0;color:#9FB5FF}.tt span{color:#8B96A7;font-size:13.5px}
+@media(max-width:560px){.teste{flex-wrap:wrap}.teste .cp{width:100%}}
+.chat{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:16px;margin:12px 0}
+.rot{display:inline-block;background:#F2B705;color:#111;font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:6px}
+.m{max-width:80%;padding:9px 13px;border-radius:12px;margin:8px 0;font-size:14.5px}.l{background:#1B2434}.ia{background:var(--azul);margin-left:auto}
+.fim{background:linear-gradient(135deg,#0B1530,#0D1117);border:1px solid #1F2937;border-radius:18px;padding:30px 22px;margin:40px 0 0}
+.fim h2{font:800 26px "Plus Jakarta Sans",sans-serif;margin-bottom:8px}.fim p{color:#B6C0CF;max-width:560px;margin:0 auto 18px}
+
+#msgs{min-height:420px}
+.cont ul{padding-left:18px;color:#B6C0CF}.cont li{margin:5px 0}.cont li b{display:inline}
+.cmd{font:800 18px "Plus Jakarta Sans",sans-serif;margin:26px 0 2px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}th,td{border:1px solid #1F2937;padding:10px 12px;text-align:left}th{background:#111C33}td{color:#B6C0CF}td+td,th+th{text-align:center;width:96px;font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img class="logo" src="../assets/zenite-logo-branca.png" alt="Zenite">
+  <div class="card1"><div class="rotulo">Material gratuito</div>
+  <h1>Marketing e vendas de acordo sobre o que é <em>lead bom</em></h1>
+  <p class="sub">A ficha, a tabela de pontos, o acordo de 1 página, a reunião semanal e os comandos do Claude. Copie, preencha e use nesta semana.</p></div>
+<section class="etapa" id="p1"><div class="num">1</div><div class="cont"><h2>Defina o que é lead bom, em 6 perguntas</h2><p>Sente marketing e vendas na mesma mesa por 30 minutos. Respondam olhando os últimos clientes que compraram, não o que vocês gostariam que comprasse.</p><div class="copia"><pre>FICHA DO LEAD BOM (marketing e vendas respondem juntos)
+
+1. Que tipo de empresa compra de verdade? (setor, tamanho, região)
+   Resposta: [ ]
+2. Qual cargo decide ou influencia a compra?
+   Resposta: [ ]
+3. Qual problema ele precisa ter para a gente resolver?
+   Resposta: [ ]
+4. Para quando ele precisa? A partir de qual prazo já vale o vendedor ligar?
+   Resposta: [ ]
+5. Que sinal mostra intenção? (pediu reunião, pediu orçamento, respondeu perguntas)
+   Resposta: [ ]
+6. Quem NÃO é cliente para nós? (o que descarta na hora)
+   Resposta: [ ]</pre><button class="cp" data-t="FICHA DO LEAD BOM (marketing e vendas respondem juntos)
+
+1. Que tipo de empresa compra de verdade? (setor, tamanho, região)
+   Resposta: [ ]
+2. Qual cargo decide ou influencia a compra?
+   Resposta: [ ]
+3. Qual problema ele precisa ter para a gente resolver?
+   Resposta: [ ]
+4. Para quando ele precisa? A partir de qual prazo já vale o vendedor ligar?
+   Resposta: [ ]
+5. Que sinal mostra intenção? (pediu reunião, pediu orçamento, respondeu perguntas)
+   Resposta: [ ]
+6. Quem NÃO é cliente para nós? (o que descarta na hora)
+   Resposta: [ ]">Copiar a ficha</button></div></div></section><section class="etapa" id="p2"><div class="num">2</div><div class="cont"><h2>Separe quem passa para o vendedor</h2><p>Some os pontos de cada lead.</p><table><tr><th>Critério</th><th>Pontos</th></tr><tr><td>A empresa é do tipo que compra (setor e tamanho)</td><td>2</td></tr><tr><td>Quem falou decide ou influencia a compra</td><td>2</td></tr><tr><td>Tem o problema que a gente resolve</td><td>3</td></tr><tr><td>Quer resolver em até 3 meses</td><td>2</td></tr><tr><td>Pediu reunião ou orçamento</td><td>3</td></tr><tr><td>Cai em &quot;quem não é cliente&quot;</td><td>descartar</td></tr></table><div class="duas"><div class="caixa verde"><b>8 ou mais</b>vai para o vendedor agora.</div><div class="caixa amarela"><b>De 4 a 7</b>fica com o marketing, recebendo conteúdo, até dar mais um sinal.</div></div><p>Menos de 4 não passa. Os números são um ponto de partida: ajuste depois de um mês olhando o que virou venda.</p><button class="cp" data-t="Critério	Pontos
+A empresa é do tipo que compra (setor e tamanho)	2
+Quem falou decide ou influencia a compra	2
+Tem o problema que a gente resolve	3
+Quer resolver em até 3 meses	2
+Pediu reunião ou orçamento	3
+Cai em &quot;quem não é cliente&quot;	descartar">Copiar a tabela para a planilha</button></div></section><section class="etapa" id="p3"><div class="num">3</div><div class="cont"><h2>Feche o acordo de 1 página</h2><p>O acordo vale para os dois lados. Preencha o que está entre colchetes, assinem e deixem visível.</p><div class="copia"><pre>ACORDO ENTRE MARKETING E VENDAS
+Empresa: [ ]   Data: [ ]
+
+Lead bom é: [resumo da ficha em 2 linhas]
+
+O marketing se compromete a:
+- passar para vendas só lead com [8] pontos ou mais;
+- enviar junto: nome, telefone, empresa, cargo, o que pediu e de onde veio;
+- continuar nutrindo quem ficou com menos pontos.
+
+O time de vendas se compromete a:
+- chamar o lead bom em até [1 hora] no horário comercial;
+- tentar pelo menos [5] vezes em [7] dias antes de desistir;
+- marcar o motivo quando recusar um lead (sem o motivo, não vale).
+
+Revisamos juntos toda [segunda-feira], por 20 minutos.
+
+Marketing: ____________      Vendas: ____________</pre><button class="cp" data-t="ACORDO ENTRE MARKETING E VENDAS
+Empresa: [ ]   Data: [ ]
+
+Lead bom é: [resumo da ficha em 2 linhas]
+
+O marketing se compromete a:
+- passar para vendas só lead com [8] pontos ou mais;
+- enviar junto: nome, telefone, empresa, cargo, o que pediu e de onde veio;
+- continuar nutrindo quem ficou com menos pontos.
+
+O time de vendas se compromete a:
+- chamar o lead bom em até [1 hora] no horário comercial;
+- tentar pelo menos [5] vezes em [7] dias antes de desistir;
+- marcar o motivo quando recusar um lead (sem o motivo, não vale).
+
+Revisamos juntos toda [segunda-feira], por 20 minutos.
+
+Marketing: ____________      Vendas: ____________">Copiar o acordo</button></div></div></section><section class="etapa" id="p4"><div class="num">4</div><div class="cont"><h2>A reunião de 20 minutos por semana</h2><p>Sem culpado. Só número e ajuste.</p><ul><li><b>5 min:</b> quantos leads chegaram, quantos fizeram 8 pontos e quantos viraram reunião.</li><li><b>5 min:</b> quanto tempo o time levou para chamar o lead bom.</li><li><b>5 min:</b> os motivos de recusa. Qual se repetiu?</li><li><b>5 min:</b> um ajuste só, com dono e data.</li></ul><div class="aviso"><b>Regra:</b> lead recusado sem motivo não entra na discussão. Sem motivo, o marketing não tem o que corrigir.</div></div></section><section class="etapa" id="p5"><div class="num">5</div><div class="cont"><h2>Revise os seus leads com o Claude</h2><p>Abra o Claude (claude.ai), cole o pedido e os seus dados. Tire nomes e telefones antes de colar: para essa análise não precisa.</p><h3 class="cmd">1. Pontuar os últimos 30 leads</h3><div class="copia"><pre>Estes são os meus últimos 30 leads (empresa, cargo, o que pediu, de onde veio,
+o que o vendedor anotou e se virou reunião ou venda). Esta é a nossa ficha do
+lead bom: [cole a ficha].
+Dê a pontuação de cada um pela tabela, separe quem deveria ter ido para o
+vendedor e mostre onde a ficha errou: lead com pouco ponto que comprou e lead com
+muito ponto que não avançou. Use só o que está na lista. Se faltar dado, diga.
+
+[cole a lista aqui]</pre><button class="cp" data-t="Estes são os meus últimos 30 leads (empresa, cargo, o que pediu, de onde veio,
+o que o vendedor anotou e se virou reunião ou venda). Esta é a nossa ficha do
+lead bom: [cole a ficha].
+Dê a pontuação de cada um pela tabela, separe quem deveria ter ido para o
+vendedor e mostre onde a ficha errou: lead com pouco ponto que comprou e lead com
+muito ponto que não avançou. Use só o que está na lista. Se faltar dado, diga.
+
+[cole a lista aqui]">Copiar o comando</button></div><h3 class="cmd">2. Entender por que vendas recusa</h3><div class="copia"><pre>Estes são os leads que o time de vendas recusou, com o motivo de cada um:
+[cole aqui].
+Agrupe os motivos, mostre os 3 mais repetidos e, para cada um, diga se o ajuste
+é na campanha, no formulário, na ficha ou no atendimento. Marque o que for
+hipótese.</pre><button class="cp" data-t="Estes são os leads que o time de vendas recusou, com o motivo de cada um:
+[cole aqui].
+Agrupe os motivos, mostre os 3 mais repetidos e, para cada um, diga se o ajuste
+é na campanha, no formulário, na ficha ou no atendimento. Marque o que for
+hipótese.">Copiar o comando</button></div><h3 class="cmd">3. Melhorar as perguntas do formulário</h3><div class="copia"><pre>Esta é a nossa ficha do lead bom: [cole a ficha]. Este é o formulário que o
+lead preenche hoje: [cole as perguntas].
+Sugira no máximo 3 perguntas para incluir ou trocar, para saber já no formulário
+se o lead é bom. Linguagem simples, e diga por que cada pergunta importa. Peça só
+o dado necessário (LGPD).</pre><button class="cp" data-t="Esta é a nossa ficha do lead bom: [cole a ficha]. Este é o formulário que o
+lead preenche hoje: [cole as perguntas].
+Sugira no máximo 3 perguntas para incluir ou trocar, para saber já no formulário
+se o lead é bom. Linguagem simples, e diga por que cada pergunta importa. Peça só
+o dado necessário (LGPD).">Copiar o comando</button></div></div></section><section class="etapa" id="p▶"><div class="num">▶</div><div class="cont"><h2>Veja um lead sendo separado</h2><p><b>O caminho:</b> Definir → Separar → Passar → Revisar.</p><div class="chat" id="chat"><span class="rot">Exemplo fictício</span><div id="msgs"></div></div></div></section>
+<div class="card1 fim"><img class="foto" src="../SDR/lucas.jpg" alt="Lucas Silva"><div class="rotulo">Método Demanda Automática</div>
+<h2>Quer o seu time recebendo só lead que vale a ligação?</h2><p>Numa conversa gratuita eu olho o seu caso e te mostro por onde começar.</p><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Falar comigo →</a></div>
+  <footer>Lucas Silva · Zenite. O exemplo é fictício. A IA separa. Quem fecha é o seu time.</footer>
+</main>
+<script>
+document.querySelectorAll('button.cp').forEach(b=>b.addEventListener('click',()=>{const o=b.textContent;navigator.clipboard.writeText(b.dataset.t).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent=o,1600)})}));
+(function(){const M=[["l", "Lead de hoje: indústria com 80 funcionários, gerente comercial, quer organizar o atendimento ainda este mês e pediu reunião."], ["ia", "Pontos: tipo de empresa 2, influencia a compra 2, tem o problema 3, prazo 2, pediu reunião 3. Total: 12. Vai para o vendedor agora."], ["l", "E este: estudante pedindo material para um trabalho."], ["ia", "Está em \"quem não é cliente\". Não passa para vendas. Pode receber o material, sem ocupar o vendedor."]];const box=document.getElementById('msgs'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function loop(){while(true){box.innerHTML='';for(const [w,t] of M){const d=document.createElement('div');d.className='m '+w+' novo';if(w==='ia'){d.innerHTML='<span class="dig"><i></i><i></i><i></i></span>';box.appendChild(d);await wait(1100);d.textContent=t}else{await wait(700);d.textContent=t;box.appendChild(d)}await wait(900+t.length*14)}await wait(4200)}}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loop()}},{threshold:.3}).observe(document.getElementById('chat'))})();
+</script>
+</body>
+</html>
