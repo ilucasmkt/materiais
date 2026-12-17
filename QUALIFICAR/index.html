@@ -69,6 +69,11 @@ button.cp:hover{background:var(--azul2)}
 .m{max-width:80%;padding:9px 13px;border-radius:12px;margin:8px 0;font-size:14.5px}.l{background:#1B2434}.ia{background:var(--azul);margin-left:auto}
 .fim{background:linear-gradient(135deg,#0B1530,#0D1117);border:1px solid #1F2937;border-radius:18px;padding:30px 22px;margin:40px 0 0}
 .fim h2{font:800 26px "Plus Jakarta Sans",sans-serif;margin-bottom:8px}.fim p{color:#B6C0CF;max-width:560px;margin:0 auto 18px}
+
+.video{margin:30px 0 48px;text-align:center}.video h2{font:800 clamp(22px,3.6vw,30px) "Plus Jakarta Sans",sans-serif;margin:6px 0 8px}.video p{color:#B6C0CF;margin:0 0 18px}
+.tela{position:relative;aspect-ratio:16/9;border:1px solid #1D3B7A;border-radius:16px;overflow:hidden;background:#0D1117}.tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.parte{text-align:center;margin:48px 0 22px}.parte h2{font:800 clamp(22px,3.6vw,30px) "Plus Jakarta Sans",sans-serif;margin:6px 0}.parte p{color:#B6C0CF;margin:0}
+.cont ul{padding-left:18px;color:#B6C0CF}.cont li{margin:6px 0}.cont li b{display:inline}
 </style>
 </head>
 <body>
@@ -76,7 +81,19 @@ button.cp:hover{background:var(--azul2)}
   <img class="logo" src="../assets/zenite-logo-branca.png" alt="Zenite">
   <div class="card1"><div class="rotulo">Material gratuito</div>
   <h1>10 comandos para o Claude <em>qualificar os seus leads</em></h1>
-  <p class="sub">Abra o Claude (claude.ai), copie o comando, troque o que está entre colchetes e envie. Comece pelo 1 e pelo 2: os outros usam a ficha e a tabela que eles criam. Tire nomes e telefones antes de colar.</p></div>
+  <p class="sub">As ferramentas, os 10 comandos e o passo a passo para montar o sistema que dá nota ao lead e avisa o vendedor. Tire nomes e telefones antes de colar dados no Claude.</p></div>
+<section class="video"><div class="rotulo">Vídeo de 3 minutos</div><h2>Veja o sistema que separa cliente de curioso</h2><p>Assista e depois siga o passo a passo abaixo.</p><div class="tela"><iframe src="https://www.youtube-nocookie.com/embed/y8-GCroZ9dQ?rel=0" title="O sistema que separa cliente de curioso" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></section>
+<div class="parte"><div class="rotulo">Parte 1</div><h2>Prepare as ferramentas</h2><p>Separe tudo e rode os comandos. Leva poucos minutos, menos a criação das contas.</p></div><section class="etapa"><div class="num">★</div><div class="cont"><h2>O que você vai precisar</h2><ul><li><b>Claude</b> (claude.ai): para os 10 comandos.</li><li><b>Claude Code</b> com assinatura paga ou chave de API: cria o sistema por você.</li><li><b>VS Code</b> (code.visualstudio.com), <b>Node.js LTS</b> (nodejs.org) e <b>Docker Desktop</b> (docker.com; confira a licença).</li><li><b>Chave da API da Anthropic</b> (console.anthropic.com): paga por uso.</li><li><b>Tally</b> (tally.so): o formulário, com plano gratuito.</li><li><b>Evolution API</b> e um número de WhatsApp: para avisar o vendedor.</li><li><b>Um servidor Linux</b> (pago), só no final.</li></ul></div></section><section class="etapa"><div class="num">⌨</div><div class="cont"><h2>Instale e confira</h2><p>No terminal (no Windows, o PowerShell), um comando por vez:</p><div class="copia"><pre>node -v
+docker --version
+npm install -g @anthropic-ai/claude-code
+claude --version</pre><button class="cp" data-t="node -v
+docker --version
+npm install -g @anthropic-ai/claude-code
+claude --version">Copiar os comandos</button></div><p>Crie a pasta do projeto e abra o Claude Code:</p><div class="copia"><pre>mkdir sistema-qualificacao
+cd sistema-qualificacao
+claude</pre><button class="cp" data-t="mkdir sistema-qualificacao
+cd sistema-qualificacao
+claude">Copiar os comandos</button></div></div></section><div class="parte"><div class="rotulo">Parte 2</div><h2>Os 10 comandos de qualificação</h2><p>Use no Claude. Comece pelo 1 e pelo 2: a ficha e a tabela entram no sistema.</p></div>
 <section class="etapa"><div class="num">1</div><div class="cont"><h2>Definir quem é o lead bom</h2><p>Antes de tudo. Os outros comandos usam esta ficha.</p><div class="copia"><pre>Me ajude a definir o que é um lead bom para a minha empresa. Faça 6 perguntas,
 uma de cada vez, sobre: quem compra, quem decide, qual problema resolvemos,
 prazo, sinais de interesse e quem não é cliente. No fim, entregue uma ficha
@@ -124,6 +141,121 @@ resultado (virou reunião, venda ou nada): [cole]. Mostre onde a nota errou e
 sugira no máximo 3 ajustes. Marque o que for hipótese por ter poucos casos.</pre><button class="cp" data-t="Ficha e tabela: [cole]. Leads do último mês com a nota que receberam e o
 resultado (virou reunião, venda ou nada): [cole]. Mostre onde a nota errou e
 sugira no máximo 3 ajustes. Marque o que for hipótese por ter poucos casos.">Copiar o comando</button></div></div></section>
+<div class="parte"><div class="rotulo">Parte 3</div><h2>Monte o sistema</h2><p>Com a ficha e a tabela prontas, cole os pedidos no Claude Code, na ordem.</p></div><section class="etapa"><div class="num">A</div><div class="cont"><h2>Crie o sistema</h2><div class="copia"><pre>Quero criar um sistema que qualifica os leads da minha empresa: o lead chega,
+a IA dá uma nota, separa em quente, morno e frio e avisa o vendedor.
+Não sei programar: explique em linguagem simples, tome as decisões técnicas
+e só me pergunte o que for decisão de negócio.
+
+FICHA DO LEAD BOM (resultado do comando 1)
+[cole aqui]
+
+TABELA DE PONTOS (resultado do comando 2)
+[cole aqui]
+
+QUEM RECEBE OS LEADS (nome e WhatsApp de cada vendedor)
+[cole aqui]
+
+TECNOLOGIA
+Node + TypeScript, API da Anthropic (Claude) para a nota, SQLite como banco,
+formulário do Tally como entrada (webhook com assinatura), Evolution API para o
+WhatsApp e Docker.
+
+ANTES DE PROGRAMAR
+1. Confira comigo o que eu já tenho: Node, Docker, chave da Anthropic, conta no
+   Tally, Evolution API e um número de WhatsApp.
+2. Para cada item que faltar, me ensine o passo a passo.
+3. Escreva um plano curto e espere eu confirmar.
+
+O QUE O SISTEMA FAZ
+1. Recebe o lead do formulário e também de uma planilha CSV.
+2. Dá a nota pela minha tabela de pontos. A conta é feita no código; a IA só lê
+   as respostas abertas e diz a qual critério elas atendem.
+3. Classifica em QUENTE, MORNO, FRIO ou DESCARTADO e explica o motivo em 3 linhas.
+4. Se faltar informação, marca &quot;falta dado&quot; e não supõe.
+5. Lead quente: manda no WhatsApp do vendedor, um de cada vez, o resumo com nome,
+   telefone, o que pediu, nota, motivo e primeiro assunto a tratar.
+6. Lead quente sem retorno em 1 hora: avisa de novo e mostra na tela.
+7. O vendedor marca o resultado (reunião, venda, nada) para revisar a nota depois.
+
+TELA SIMPLES
+Com senha: leads por temperatura, o motivo da nota, quem é o vendedor, o
+resultado, e edição da ficha e dos pontos sem mexer no código.
+
+CUIDADOS
+- Começa em modo teste: só avisa o meu número.
+- Valide a assinatura do webhook e proteja a tela com senha.
+- Chaves só no arquivo .env, nunca no código nem no chat.
+- Envie para a IA só o necessário para pontuar, sem telefone (LGPD).
+- Se der erro, me avise; nenhum lead pode se perder.
+
+COMO TRABALHAR
+Faça por etapas, testando cada uma, primeiro no meu computador, com 5 leads de
+exemplo. Escreva um README em português. Só depois me guie para o servidor.</pre><button class="cp" data-t="Quero criar um sistema que qualifica os leads da minha empresa: o lead chega,
+a IA dá uma nota, separa em quente, morno e frio e avisa o vendedor.
+Não sei programar: explique em linguagem simples, tome as decisões técnicas
+e só me pergunte o que for decisão de negócio.
+
+FICHA DO LEAD BOM (resultado do comando 1)
+[cole aqui]
+
+TABELA DE PONTOS (resultado do comando 2)
+[cole aqui]
+
+QUEM RECEBE OS LEADS (nome e WhatsApp de cada vendedor)
+[cole aqui]
+
+TECNOLOGIA
+Node + TypeScript, API da Anthropic (Claude) para a nota, SQLite como banco,
+formulário do Tally como entrada (webhook com assinatura), Evolution API para o
+WhatsApp e Docker.
+
+ANTES DE PROGRAMAR
+1. Confira comigo o que eu já tenho: Node, Docker, chave da Anthropic, conta no
+   Tally, Evolution API e um número de WhatsApp.
+2. Para cada item que faltar, me ensine o passo a passo.
+3. Escreva um plano curto e espere eu confirmar.
+
+O QUE O SISTEMA FAZ
+1. Recebe o lead do formulário e também de uma planilha CSV.
+2. Dá a nota pela minha tabela de pontos. A conta é feita no código; a IA só lê
+   as respostas abertas e diz a qual critério elas atendem.
+3. Classifica em QUENTE, MORNO, FRIO ou DESCARTADO e explica o motivo em 3 linhas.
+4. Se faltar informação, marca &quot;falta dado&quot; e não supõe.
+5. Lead quente: manda no WhatsApp do vendedor, um de cada vez, o resumo com nome,
+   telefone, o que pediu, nota, motivo e primeiro assunto a tratar.
+6. Lead quente sem retorno em 1 hora: avisa de novo e mostra na tela.
+7. O vendedor marca o resultado (reunião, venda, nada) para revisar a nota depois.
+
+TELA SIMPLES
+Com senha: leads por temperatura, o motivo da nota, quem é o vendedor, o
+resultado, e edição da ficha e dos pontos sem mexer no código.
+
+CUIDADOS
+- Começa em modo teste: só avisa o meu número.
+- Valide a assinatura do webhook e proteja a tela com senha.
+- Chaves só no arquivo .env, nunca no código nem no chat.
+- Envie para a IA só o necessário para pontuar, sem telefone (LGPD).
+- Se der erro, me avise; nenhum lead pode se perder.
+
+COMO TRABALHAR
+Faça por etapas, testando cada uma, primeiro no meu computador, com 5 leads de
+exemplo. Escreva um README em português. Só depois me guie para o servidor.">Copiar o prompt</button></div><p>Quando ele pedir as chaves, cole no arquivo <b>.env</b>, nunca na conversa.</p></div></section><section class="etapa"><div class="num">B</div><div class="cont"><h2>Ligue o WhatsApp</h2><div class="copia"><pre>Instale e configure a Evolution API com Docker, seguindo a documentação oficial
+atual (doc.evolution-api.com). Gere uma chave forte e guarde só no .env, crie uma
+instância, me mostre o QR code para eu ler com um número de teste e mande um aviso
+de teste para o meu WhatsApp.</pre><button class="cp" data-t="Instale e configure a Evolution API com Docker, seguindo a documentação oficial
+atual (doc.evolution-api.com). Gere uma chave forte e guarde só no .env, crie uma
+instância, me mostre o QR code para eu ler com um número de teste e mande um aviso
+de teste para o meu WhatsApp.">Copiar o pedido</button></div><div class="aviso">A Evolution API é uma conexão não oficial e o número pode ser bloqueado. Comece com um número de teste.</div></div></section><section class="etapa"><div class="num">C</div><div class="cont"><h2>Teste com 5 leads</h2><p>Invente 5 leads de teste, com perfis diferentes, e confira:</p><ul><li>o quente chega no seu WhatsApp com o motivo;</li><li>o curioso não vai para o vendedor;</li><li>o lead com informação faltando aparece como "falta dado";</li><li>a nota bate com a que você daria.</li></ul></div></section><section class="etapa"><div class="num">D</div><div class="cont"><h2>Coloque no ar</h2><div class="copia"><pre>O teste local funcionou. Me guie para colocar o sistema em um servidor Linux com
+Docker, com HTTPS, reinício automático, backup diário do banco e logs. Explique
+cada comando antes. Mantenha o modo teste ligado até eu liberar.</pre><button class="cp" data-t="O teste local funcionou. Me guie para colocar o sistema em um servidor Linux com
+Docker, com HTTPS, reinício automático, backup diário do banco e logs. Explique
+cada comando antes. Mantenha o modo teste ligado até eu liberar.">Copiar o pedido</button></div></div></section><section class="etapa"><div class="num">E</div><div class="cont"><h2>Ligue o formulário</h2><div class="copia"><pre>Me guie para criar o formulário no Tally com estes campos: nome, WhatsApp, empresa,
+o que precisa, é você quem decide e para quando. Depois de o sistema estar no
+servidor, me ensine a ligar o webhook do Tally nele, com a assinatura, e faça um
+envio de teste.</pre><button class="cp" data-t="Me guie para criar o formulário no Tally com estes campos: nome, WhatsApp, empresa,
+o que precisa, é você quem decide e para quando. Depois de o sistema estar no
+servidor, me ensine a ligar o webhook do Tally nele, com a assinatura, e faça um
+envio de teste.">Copiar o pedido</button></div></div></section>
 <div class="card1 fim"><img class="foto" src="../SDR/lucas.jpg" alt="Lucas Silva"><div class="rotulo">Método Demanda Automática</div>
 <h2>Quer a IA qualificando os seus leads sozinha?</h2><p>Numa conversa gratuita eu olho o seu caso e te mostro por onde começar.</p><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Falar comigo →</a></div>
   <footer>Lucas Silva · Zenite. A IA separa. Quem fecha é o seu time.</footer>
