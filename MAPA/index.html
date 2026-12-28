@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As 6 IAs do comercial e como montar cada uma · Lucas Silva</title>
+<meta name="description" content="Material gratuito: o mapa das 6 IAs mais usadas, o que cada uma faz, quando ligar e os prompts para o Claude montar cada uma.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#05070C;--azul:#2563EB;--azul2:#1D4ED8;--azulclaro:#60A5FA;--verde:#128C7E;--verde2:#0B7266}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--preto);color:#fff;line-height:1.6;position:relative;overflow-x:hidden}
+body::before{content:"";position:absolute;left:50%;top:-320px;width:min(900px,100%);height:640px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(37,99,235,.32),transparent);pointer-events:none}
+.wrap{position:relative;max-width:880px;margin:0 auto;padding:0 22px;text-align:center}
+.logo{height:38px;margin:28px auto 22px;display:block}
+.tag{display:inline-block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--azulclaro);font-weight:600;border:1px solid rgba(96,165,250,.35);padding:5px 14px;border-radius:999px}
+h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin:22px 0 18px}
+h1 em{font-style:normal;color:var(--azulclaro)}
+.sub{font-size:clamp(17px,2.2vw,19px);color:#B6C0CF;max-width:660px;margin:0 auto}
+.botoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:32px 0 12px}
+a.cta{display:inline-block;min-width:290px;text-decoration:none;font:700 17px "Plus Jakarta Sans",Inter,sans-serif;color:#fff;background:var(--azul);border-radius:12px;padding:18px 28px}
+a.cta:hover{background:var(--azul2)}
+a.cta.verde{background:var(--verde)}a.cta.verde:hover{background:var(--verde2)}
+@media(max-width:640px){a.cta{width:100%;min-width:0}}
+.obs{font-size:13.5px;color:#8B96A7}
+.obs a{color:var(--azulclaro)}
+.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:52px 0 0;text-align:left}
+@media(max-width:700px){.lista{grid-template-columns:1fr}}
+.box{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:22px}
+.box i{display:block;font-style:normal;color:var(--azulclaro);font-weight:700;margin-bottom:10px}
+.box b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:17px;margin-bottom:6px}
+.box span{color:#9AA6B8;font-size:14.5px}
+footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid #151B25;color:#8B96A7;font-size:13px}
+
+.wrap{max-width:860px}
+.card1{background:radial-gradient(ellipse at 50% 0,#0F2A5C 0,#070B14 62%);border:1px solid #1D3B7A;border-radius:22px;padding:30px 22px 34px;margin:6px 0 10px}
+.foto{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--azul);display:block;margin:0 auto 14px}
+.rotulo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azulclaro);font-weight:700}
+.card1 .sub{margin-bottom:0}
+.fim{margin-top:44px}.fim p{margin:10px auto 20px}
+.dig i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#fff;opacity:.5;animation:pul 1s infinite}.dig i:nth-child(2){animation-delay:.2s}.dig i:nth-child(3){animation-delay:.4s}
+@keyframes pul{50%{opacity:1;transform:translateY(-2px)}}
+.novo{animation:ent .35s ease}@keyframes ent{from{opacity:0;transform:translateY(8px)}}
+#msgs{min-height:420px}
+.etapa{display:flex;gap:18px;text-align:left;margin:34px 0;scroll-margin-top:20px}
+.num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--azul);font:800 18px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;justify-content:center}
+.cont{flex:1;min-width:0}.cont h2{font:800 clamp(21px,3.4vw,27px) "Plus Jakarta Sans",sans-serif;margin:5px 0 12px}
+.cont p{color:#B6C0CF;margin:10px 0}.cont b{color:#fff}
+.copia{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:16px;margin:12px 0}
+pre{white-space:pre-wrap;word-break:break-word;font:13.3px/1.6 Consolas,monospace;color:#E6EDF7;margin-bottom:12px}
+button.cp{cursor:pointer;border:0;border-radius:10px;background:var(--azul);color:#fff;font:700 14px "Plus Jakarta Sans",sans-serif;padding:11px 20px}
+button.cp:hover{background:var(--azul2)}
+.fluxo{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:14px 0}
+.fluxo div{flex:1;min-width:118px;background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
+.fluxo b{display:block;color:var(--azulclaro);font-size:13px}.fluxo span{display:block;color:#8B96A7;font-weight:400;font-size:12.5px;margin-top:2px}
+.fluxo i{font-style:normal;color:var(--azulclaro);align-self:center}
+@media(max-width:700px){.fluxo i{display:none}.etapa{gap:12px}}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}@media(max-width:700px){.duas{grid-template-columns:1fr}}
+.caixa{background:#0D1117;border:1px solid #1F2937;border-radius:12px;padding:14px 16px;color:#B6C0CF;font-size:14.5px;margin:12px 0}
+.caixa li b{display:inline;margin:0}.caixa b{display:block;color:#fff;margin-bottom:4px}.caixa ul{padding-left:18px}.caixa li{margin:4px 0}
+.verde{border-top:4px solid #1F8A4C}.amarela{border-top:4px solid #F2B705}.azul{border-top:4px solid var(--azul)}.vermelha{border-top:4px solid #C8372D}
+.aviso{background:#14110A;border:1px solid #4A3A12;border-radius:12px;padding:14px 16px;color:#D9C99A;font-size:14px}.aviso b{color:#F2D77A}
+.teste{display:flex;gap:14px;align-items:center;background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:14px;margin:10px 0}
+.tn{flex:none;width:30px;height:30px;border-radius:9px;background:#111C33;color:var(--azulclaro);font-weight:800;display:flex;align-items:center;justify-content:center}
+.tt{flex:1;min-width:0}.tt pre{margin:4px 0;color:#9FB5FF}.tt span{color:#8B96A7;font-size:13.5px}
+@media(max-width:560px){.teste{flex-wrap:wrap}.teste .cp{width:100%}}
+.chat{background:#0D1117;border:1px solid #1F2937;border-radius:14px;padding:16px;margin:12px 0}
+.rot{display:inline-block;background:#F2B705;color:#111;font-size:12px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:6px}
+.m{max-width:80%;padding:9px 13px;border-radius:12px;margin:8px 0;font-size:14.5px}.l{background:#1B2434}.ia{background:var(--azul);margin-left:auto}
+.fim{background:linear-gradient(135deg,#0B1530,#0D1117);border:1px solid #1F2937;border-radius:18px;padding:30px 22px;margin:40px 0 0}
+.fim h2{font:800 26px "Plus Jakarta Sans",sans-serif;margin-bottom:8px}.fim p{color:#B6C0CF;max-width:560px;margin:0 auto 18px}
+
+.cont ol{padding-left:20px;color:#B6C0CF}.cont ol li{margin:7px 0}
+.cont li i{color:#9FB0C8}
+
+.video{margin:30px 0 48px}.video h2{font:800 clamp(22px,3.6vw,30px) "Plus Jakarta Sans",sans-serif;margin:6px 0 8px}.video p{color:#B6C0CF;max-width:600px;margin:0 auto 18px}
+.tela{position:relative;aspect-ratio:16/9;border:1px solid #1D3B7A;border-radius:16px;overflow:hidden;background:#0D1117}.tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#msgs{min-height:420px}
+.cont ul{padding-left:18px;color:#B6C0CF}.cont li{margin:5px 0}.cont li b{display:inline}
+.cmd{font:800 18px "Plus Jakarta Sans",sans-serif;margin:26px 0 2px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}th,td{border:1px solid #1F2937;padding:10px 12px;text-align:left}th{background:#111C33}td{color:#B6C0CF}td+td,th+th{text-align:center;width:96px;font-weight:700}
+
+.mapa{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0;text-align:left}
+@media(max-width:700px){.mapa{grid-template-columns:1fr}}
+.mapa .box{padding:16px 18px}.mapa .box i{margin-bottom:4px}
+.nota{font-size:13px;color:#8B96A7}
+.cont h3.cmd{text-align:left}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img class="logo" src="../assets/zenite-logo-branca.png" alt="Zenite">
+  <div class="card1"><div class="rotulo">Material gratuito</div>
+  <h1>As 6 IAs do comercial, <em>e como montar cada uma</em></h1>
+  <p class="sub">O mapa na ordem do atendimento, com o que cada IA faz, quando ligar e os prompts para o Claude construir. Comece pela base e ligue uma IA de cada vez.</p></div>
+
+<div class="chat" id="chat"><span class="rot">Exemplo fictício</span><div id="msgs"></div></div>
+
+<section class="etapa" id="p1"><div class="num">1</div><div class="cont"><h2>O mapa: as 6 IAs, na ordem do atendimento</h2>
+<p>Cada IA cuida de um pedaço do caminho entre o lead chegar e o cliente fechar. Você não precisa das seis de uma vez: ligue uma, teste, e só depois a próxima.</p>
+<div class="fluxo"><div><b>1 Atendimento</b><span>responde e entende</span></div><i>→</i><div><b>2 Qualificação</b><span>separa quem compra</span></div><i>→</i><div><b>3 Agenda</b><span>marca e confirma</span></div></div>
+<div class="fluxo"><div><b>4 Follow-up</b><span>retoma quem parou</span></div><i>→</i><div><b>5 Lista parada</b><span>chama a base antiga</span></div><i>→</i><div><b>6 Reativação</b><span>chama clientes antigos</span></div></div>
+<h3 class="cmd">Por onde começar</h3>
+<div class="mapa">
+<div class="box"><i>Se o lead demora para ser respondido</i><b>Comece pelo 1 e pelo 3</b><span>Atendimento e agenda: ninguém espera, e a reunião sai marcada.</span></div>
+<div class="box"><i>Se o time perde tempo com curioso</i><b>Comece pelo 2</b><span>Qualificação: o vendedor chama primeiro quem está pronto.</span></div>
+<div class="box"><i>Se muita gente some depois da primeira conversa</i><b>Comece pelo 4</b><span>Follow-up: três toques, cada um com um motivo.</span></div>
+<div class="box"><i>Se você tem contatos parados ou clientes antigos</i><b>Comece pelo 5 ou pelo 6</b><span>É a base que você já pagou para conseguir.</span></div></div>
+<p>Uma ordem que costuma funcionar: <b>atendimento e agenda</b> primeiro, depois <b>qualificação e follow-up</b>, e por último <b>lista parada e reativação</b>, que mandam mensagem para quem não escreveu primeiro e pedem mais cuidado.</p>
+<div class="aviso"><b>Antes de tudo:</b> a IA atende, organiza e avisa. Quem fecha é o seu time. Se a conversa pedir uma pessoa, ela passa.</div></div></section><section class="etapa" id="p2"><div class="num">2</div><div class="cont"><h2>Ferramentas e contas que você vai precisar</h2>
+<p>Separe tudo antes de começar. Quase tudo é gratuito para baixar; o que é pago está marcado.</p>
+<ul><li><b>Conta no Claude</b> (claude.ai) com o Claude Code liberado: é ele que escreve o sistema por você. Confira os planos atuais no site da Anthropic. <i>Pago.</i></li>
+<li><b>VS Code</b> (code.visualstudio.com): o editor onde você acompanha o projeto. Gratuito.</li>
+<li><b>Node.js, versão LTS</b> (nodejs.org): o que roda o sistema. Gratuito.</li>
+<li><b>Docker Desktop</b> (docker.com): para rodar a Evolution API e o sistema. Gratuito para pequenas empresas; confira a licença.</li>
+<li><b>Chave da API da Anthropic</b> (console.anthropic.com): é com ela que as IAs do sistema conversam. <i>Pago por uso, por mensagem.</i> Comece com um crédito pequeno.</li>
+<li><b>Evolution API:</b> conecta o WhatsApp. Código aberto, roda no seu Docker. O Claude instala no passo 5.</li>
+<li><b>Conta no Cal.com</b> (cal.com): a agenda onde a IA marca a reunião. Tem plano gratuito.</li>
+<li><b>Um número de WhatsApp só para isso</b> e um segundo celular para testar.</li>
+<li><b>Um servidor (VPS) Linux</b> com pelo menos 2 GB de memória (recomendação nossa), só no passo 14. <i>Pago.</i></li></ul>
+<div class="aviso"><b>Tempo:</b> conte com um dia para ter a base e a primeira IA conversando em modo teste. A Evolution API é uma conexão não oficial e o número pode ser bloqueado; por isso começamos com um número de teste. A alternativa oficial é a API do WhatsApp Business, que exige mensagens-modelo aprovadas.</div></div></section><section class="etapa" id="p3"><div class="num">3</div><div class="cont"><h2>Instale e confira</h2>
+<p>Abra o terminal (no Windows, o PowerShell) e rode os comandos abaixo, um por vez. Os dois primeiros só conferem se Node e Docker já estão instalados; se aparecer um número de versão, está certo. Se não, instale pelos sites do passo 2 e rode de novo.</p><div class="copia"><pre>node -v
+docker --version
+npm install -g @anthropic-ai/claude-code
+claude --version</pre><button class="cp" data-t="node -v
+docker --version
+npm install -g @anthropic-ai/claude-code
+claude --version">Copiar os comandos</button></div><p>Agora crie a pasta do projeto e abra o Claude Code dentro dela:</p><div class="copia"><pre>mkdir sistema-ias
+cd sistema-ias
+claude</pre><button class="cp" data-t="mkdir sistema-ias
+cd sistema-ias
+claude">Copiar os comandos</button></div><p>Na primeira vez, o Claude Code pede para entrar na sua conta. No Windows, se ele pedir o Git, instale em git-scm.com. A partir daqui, é só colar os prompts dos próximos passos na conversa dele.</p>
+<div class="aviso"><b>Deu erro em qualquer passo?</b> Cole a mensagem inteira no Claude com o pedido abaixo.</div><div class="copia"><pre>Deu este erro: [cole a mensagem inteira]. Explique em linguagem simples o que
+aconteceu e corrija. Se precisar de algo de mim, diga o passo a passo.</pre><button class="cp" data-t="Deu este erro: [cole a mensagem inteira]. Explique em linguagem simples o que
+aconteceu e corrija. Se precisar de algo de mim, diga o passo a passo.">Copiar o pedido</button></div></div></section><section class="etapa" id="p4"><div class="num">4</div><div class="cont"><h2>Monte a base que as 6 IAs vão usar</h2>
+<p>Antes das IAs, o sistema precisa de uma base: a conexão com o WhatsApp, o banco de contatos, o cérebro que conversa e as <b>travas</b> que protegem o seu número e a sua marca. Todas as seis IAs entram em cima dela, por isso esta é a etapa mais importante.</p>
+<p>Cole este prompt no Claude Code. Ele vai mostrar um plano e fazer perguntas; responda com calma.</p><div class="copia"><pre>Quero criar um sistema de IAs para o atendimento comercial por WhatsApp, feito em módulos.
+Nesta etapa, crie só a BASE, que todos os módulos vão usar depois.
+
+Tecnologia: Node.js com TypeScript, banco SQLite (um arquivo local) e Docker Compose.
+
+A base precisa ter:
+1. Conexão com o WhatsApp pela Evolution API: receber mensagens por webhook e enviar mensagens.
+   Primeiro só com um número de TESTE.
+2. Banco SQLite com as tabelas: contatos (id, nome, telefone, e-mail, empresa, origem, estado, nota,
+   criado_em), mensagens (id, contato_id, direção, texto, data) e eventos (o que a IA fez e quando).
+3. Um "cérebro" único: uma função que recebe o contato, o histórico e o roteiro do módulo ativo e pergunta
+   à API da Anthropic (Claude) qual deve ser a próxima mensagem. A chave fica na variável de ambiente
+   ANTHROPIC_API_KEY, nunca dentro do código.
+4. Travas obrigatórias:
+   a) Se a pessoa responder SAIR, PARAR ou NÃO QUERO, marcar como "optout" e nunca mais enviar nada.
+   b) Mensagens que a IA INICIA só de segunda a sexta, das 9h às 18h (horário de Brasília).
+      Responder a quem escreveu primeiro pode ser a qualquer hora.
+   c) Espera aleatória de 30 a 90 segundos entre uma mensagem e outra, e de 30 a 60 segundos antes de responder,
+      para não parecer robô.
+   d) Limite diário de mensagens iniciadas pela IA, configurável (começar em 20).
+   e) Se uma pessoa da equipe responder pelo celular, a IA pausa naquele contato.
+   f) A IA nunca inventa preço, prazo, desconto ou garantia. Se não souber, diz que vai confirmar
+      com a equipe e avisa uma pessoa.
+   g) Se a pessoa pedir para falar com um humano, a IA passa a conversa e para.
+5. Aviso para a equipe: quando a IA passar uma conversa para uma pessoa, enviar uma mensagem no WhatsApp
+   do responsável com nome, telefone e um resumo da conversa.
+6. Uma tela simples (no navegador, em localhost) com a lista de contatos, o estado de cada um e as conversas.
+7. Testes automáticos para as travas a, b, d e f.
+
+Antes de escrever código, me mostre o plano em passos curtos e as perguntas que você precisa que eu responda.
+Depois construa, rode os testes e me diga como subir tudo com um comando.</pre><button class="cp" data-t="Quero criar um sistema de IAs para o atendimento comercial por WhatsApp, feito em módulos.
+Nesta etapa, crie só a BASE, que todos os módulos vão usar depois.
+
+Tecnologia: Node.js com TypeScript, banco SQLite (um arquivo local) e Docker Compose.
+
+A base precisa ter:
+1. Conexão com o WhatsApp pela Evolution API: receber mensagens por webhook e enviar mensagens.
+   Primeiro só com um número de TESTE.
+2. Banco SQLite com as tabelas: contatos (id, nome, telefone, e-mail, empresa, origem, estado, nota,
+   criado_em), mensagens (id, contato_id, direção, texto, data) e eventos (o que a IA fez e quando).
+3. Um &quot;cérebro&quot; único: uma função que recebe o contato, o histórico e o roteiro do módulo ativo e pergunta
+   à API da Anthropic (Claude) qual deve ser a próxima mensagem. A chave fica na variável de ambiente
+   ANTHROPIC_API_KEY, nunca dentro do código.
+4. Travas obrigatórias:
+   a) Se a pessoa responder SAIR, PARAR ou NÃO QUERO, marcar como &quot;optout&quot; e nunca mais enviar nada.
+   b) Mensagens que a IA INICIA só de segunda a sexta, das 9h às 18h (horário de Brasília).
+      Responder a quem escreveu primeiro pode ser a qualquer hora.
+   c) Espera aleatória de 30 a 90 segundos entre uma mensagem e outra, e de 30 a 60 segundos antes de responder,
+      para não parecer robô.
+   d) Limite diário de mensagens iniciadas pela IA, configurável (começar em 20).
+   e) Se uma pessoa da equipe responder pelo celular, a IA pausa naquele contato.
+   f) A IA nunca inventa preço, prazo, desconto ou garantia. Se não souber, diz que vai confirmar
+      com a equipe e avisa uma pessoa.
+   g) Se a pessoa pedir para falar com um humano, a IA passa a conversa e para.
+5. Aviso para a equipe: quando a IA passar uma conversa para uma pessoa, enviar uma mensagem no WhatsApp
+   do responsável com nome, telefone e um resumo da conversa.
+6. Uma tela simples (no navegador, em localhost) com a lista de contatos, o estado de cada um e as conversas.
+7. Testes automáticos para as travas a, b, d e f.
+
+Antes de escrever código, me mostre o plano em passos curtos e as perguntas que você precisa que eu responda.
+Depois construa, rode os testes e me diga como subir tudo com um comando.">Copiar o prompt</button></div>
+<div class="aviso"><b>Por que as travas vêm primeiro:</b> sair da lista quando a pessoa pede, horário comercial, intervalo entre mensagens, limite por dia e passar para um humano são o que separam um atendimento de um spam. Não pule nenhuma.</div></div></section><section class="etapa" id="p5"><div class="num">5</div><div class="cont"><h2>Conecte o WhatsApp de teste</h2>
+<p>Use o número de teste e o seu segundo celular. Quando o Claude pedir, escaneie o QR Code em WhatsApp > Aparelhos conectados.</p><div class="copia"><pre>Conecte o sistema ao WhatsApp de TESTE pela Evolution API.
+1. Suba a Evolution API com Docker Compose, junto do projeto.
+2. Crie uma instância e mostre o QR Code na tela para eu escanear com o número de teste.
+3. Configure o webhook para o sistema receber as mensagens.
+4. Mande uma mensagem de teste para o meu celular e mostre a resposta quando eu responder.
+5. Guarde a chave da Evolution em variável de ambiente.
+Explique cada passo em linguagem simples e me diga o que eu preciso fazer fora do computador.</pre><button class="cp" data-t="Conecte o sistema ao WhatsApp de TESTE pela Evolution API.
+1. Suba a Evolution API com Docker Compose, junto do projeto.
+2. Crie uma instância e mostre o QR Code na tela para eu escanear com o número de teste.
+3. Configure o webhook para o sistema receber as mensagens.
+4. Mande uma mensagem de teste para o meu celular e mostre a resposta quando eu responder.
+5. Guarde a chave da Evolution em variável de ambiente.
+Explique cada passo em linguagem simples e me diga o que eu preciso fazer fora do computador.">Copiar o prompt</button></div><p>Confira: você manda uma mensagem do segundo celular e ela aparece na tela do sistema. Se aparecer, está conectado.</p></div></section><section class="etapa" id="p6"><div class="num">6</div><div class="cont"><h2>Conecte a agenda (Cal.com)</h2>
+<p>No Cal.com, crie um tipo de evento (por exemplo, "Conversa de 30 minutos"), com os seus horários disponíveis. Depois cole o prompt:</p><div class="copia"><pre>Conecte o sistema ao Cal.com (API v2).
+1. Me diga onde criar a chave da API; eu coloco CAL_API_KEY no arquivo .env.
+2. Crie uma função que busca os horários livres do evento "[nome do evento]" nos próximos 7 dias.
+3. Crie uma função que agenda a reunião com nome, e-mail e telefone e devolve o link da reunião.
+4. Regras: oferecer sempre 2 horários, do mais cedo ao mais tarde; nunca marcar fora do horário comercial;
+   se o horário escolhido não estiver mais livre, oferecer outros.
+5. Faça um teste que lista horários e cria uma reunião de teste (eu cancelo depois).
+Explique em linguagem simples o que eu preciso configurar no Cal.com.</pre><button class="cp" data-t="Conecte o sistema ao Cal.com (API v2).
+1. Me diga onde criar a chave da API; eu coloco CAL_API_KEY no arquivo .env.
+2. Crie uma função que busca os horários livres do evento &quot;[nome do evento]&quot; nos próximos 7 dias.
+3. Crie uma função que agenda a reunião com nome, e-mail e telefone e devolve o link da reunião.
+4. Regras: oferecer sempre 2 horários, do mais cedo ao mais tarde; nunca marcar fora do horário comercial;
+   se o horário escolhido não estiver mais livre, oferecer outros.
+5. Faça um teste que lista horários e cria uma reunião de teste (eu cancelo depois).
+Explique em linguagem simples o que eu preciso configurar no Cal.com.">Copiar o prompt</button></div><p>Só a IA 3 usa a agenda, mas deixe pronta agora: ela serve para as outras também.</p></div></section><section class="etapa" id="p7"><div class="num">7</div><div class="cont"><h2>IA 1 · Atendimento</h2><div class="duas"><div class="caixa verde"><b>O que ela faz</b><ul><li>Responde quem pediu contato, no WhatsApp, em poucos segundos.</li><li>Faz as perguntas iniciais, uma por vez.</li><li>Passa a conversa para a equipe com tudo já anotado.</li></ul></div><div class="caixa vermelha"><b>O que ela não faz</b><ul><li>Não inventa preço, prazo, desconto nem condição.</li><li>Não fecha venda.</li><li>Não insiste com quem pediu para parar.</li></ul></div></div><div class="caixa azul"><b>Quando vale ligar</b><ul><li>Você recebe pedidos de contato por formulário, anúncio ou direct e o time demora a responder.</li><li>O mesmo pedido precisa ser repetido várias vezes por quem atende.</li></ul></div><h3 class="cmd">Passo 1: o roteiro da IA</h3><p>É o que ela sabe, o que pode dizer e quando passa para uma pessoa. Preencha o que está entre colchetes.</p><div class="copia"><pre>Você é o assistente da [empresa] e atende por WhatsApp quem acabou de pedir contato
+(formulário, anúncio ou mensagem direta).
+Objetivo: responder rápido, entender o que a pessoa precisa e passar para a equipe com as informações certas.
+Como falar: português do Brasil, simples e educado, mensagens de no máximo 3 linhas, uma pergunta por vez.
+O que você sabe sobre a empresa: [o que vocês vendem, para quem e como funciona, em 5 linhas].
+Perguntas, uma de cada vez:
+1) O que a pessoa está procurando?
+2) Para quando ela precisa?
+3) [uma pergunta específica do seu negócio]
+Regras: nunca invente preço, prazo, desconto ou condição. Se perguntarem algo que não está acima,
+diga que vai confirmar com a equipe. Se a pessoa pedir para falar com alguém, passe para a equipe.
+Se pedir para parar, pare.
+Quando passar para a equipe: quando tiver as três respostas ou quando a pessoa pedir.</pre><button class="cp" data-t="Você é o assistente da [empresa] e atende por WhatsApp quem acabou de pedir contato
+(formulário, anúncio ou mensagem direta).
+Objetivo: responder rápido, entender o que a pessoa precisa e passar para a equipe com as informações certas.
+Como falar: português do Brasil, simples e educado, mensagens de no máximo 3 linhas, uma pergunta por vez.
+O que você sabe sobre a empresa: [o que vocês vendem, para quem e como funciona, em 5 linhas].
+Perguntas, uma de cada vez:
+1) O que a pessoa está procurando?
+2) Para quando ela precisa?
+3) [uma pergunta específica do seu negócio]
+Regras: nunca invente preço, prazo, desconto ou condição. Se perguntarem algo que não está acima,
+diga que vai confirmar com a equipe. Se a pessoa pedir para falar com alguém, passe para a equipe.
+Se pedir para parar, pare.
+Quando passar para a equipe: quando tiver as três respostas ou quando a pessoa pedir.">Copiar o roteiro</button></div><h3 class="cmd">Passo 2: peça ao Claude para construir o módulo</h3><p>Cole o roteiro dentro do prompt, no fim.</p><div class="copia"><pre>Dentro do projeto, crie o módulo "atendimento".
+Quando entrar um contato novo (formulário ou anúncio chamando o endereço /novo-contato com nome, telefone,
+e-mail e origem; ou mensagem direta de um número desconhecido), o módulo:
+1. Manda a primeira mensagem usando o roteiro abaixo (com a espera de 30 a 60 segundos das travas).
+2. Faz as perguntas uma por vez e guarda cada resposta no contato.
+3. Quando tiver as respostas, muda o estado para "atendido" e avisa a equipe (ou chama o próximo módulo,
+   se ele estiver ligado).
+4. Passa para uma pessoa em qualquer pedido de ajuda humana, ou se a pessoa estiver irritada.
+5. Respeita todas as travas da base.
+Crie também uma tela para eu editar o roteiro sem mexer no código, e testes para as perguntas e para a passagem
+para humano.
+
+Roteiro:
+[cole aqui o roteiro da IA de atendimento]</pre><button class="cp" data-t="Dentro do projeto, crie o módulo &quot;atendimento&quot;.
+Quando entrar um contato novo (formulário ou anúncio chamando o endereço /novo-contato com nome, telefone,
+e-mail e origem; ou mensagem direta de um número desconhecido), o módulo:
+1. Manda a primeira mensagem usando o roteiro abaixo (com a espera de 30 a 60 segundos das travas).
+2. Faz as perguntas uma por vez e guarda cada resposta no contato.
+3. Quando tiver as respostas, muda o estado para &quot;atendido&quot; e avisa a equipe (ou chama o próximo módulo,
+   se ele estiver ligado).
+4. Passa para uma pessoa em qualquer pedido de ajuda humana, ou se a pessoa estiver irritada.
+5. Respeita todas as travas da base.
+Crie também uma tela para eu editar o roteiro sem mexer no código, e testes para as perguntas e para a passagem
+para humano.
+
+Roteiro:
+[cole aqui o roteiro da IA de atendimento]">Copiar o prompt</button></div><h3 class="cmd">Passo 3: teste</h3><p>Do segundo celular, mande estas mensagens e veja o que acontece:</p><div class="teste"><div class="tn">1</div><div class="tt"><pre>Oi, vi o anúncio de vocês. Como funciona?</pre><span>A IA responde, apresenta a empresa e faz a primeira pergunta.</span></div><button class="cp" data-t="Oi, vi o anúncio de vocês. Como funciona?">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><pre>Quanto custa?</pre><span>Ela NÃO inventa valor: diz que vai confirmar com a equipe e segue a conversa.</span></div><button class="cp" data-t="Quanto custa?">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><pre>Quero falar com uma pessoa.</pre><span>Ela passa para a equipe e avisa no WhatsApp do responsável.</span></div><button class="cp" data-t="Quero falar com uma pessoa.">Copiar</button></div></div></section><section class="etapa" id="p8"><div class="num">8</div><div class="cont"><h2>IA 2 · Qualificação</h2><div class="duas"><div class="caixa verde"><b>O que ela faz</b><ul><li>Faz até 4 perguntas no meio da conversa.</li><li>Dá uma nota ao lead (quente, morno ou frio) e explica o motivo.</li><li>Entrega ao vendedor um resumo pronto: quem é, o que precisa, para quando, quem decide.</li></ul></div><div class="caixa vermelha"><b>O que ela não faz</b><ul><li>Não descarta ninguém sozinha: a nota é uma sugestão para o time.</li><li>Não faz pressão para a pessoa responder.</li><li>Não substitui a conversa do vendedor.</li></ul></div></div><div class="caixa azul"><b>Quando vale ligar</b><ul><li>O time perde tempo com curiosos.</li><li>Você não sabe quem chamar primeiro quando entram vários leads no mesmo dia.</li></ul></div><h3 class="cmd">Passo 1: o roteiro da IA</h3><div class="copia"><pre>Você é o assistente da [empresa] e conversa por WhatsApp com quem pediu contato.
+Objetivo: descobrir se a pessoa está pronta para comprar, sem parecer um interrogatório.
+Faça no máximo 4 perguntas, uma por vez, no meio de uma conversa normal:
+1) Qual problema ela quer resolver? (guarde com as palavras dela)
+2) Para quando ela precisa resolver?
+3) Ela decide sozinha ou precisa falar com mais alguém?
+4) Ela já tem uma verba ou uma ideia de investimento? (pergunte com delicadeza)
+Regras: nunca invente preço, prazo ou condição. Se a pessoa não quiser responder uma pergunta, siga em frente.
+Se pedir para falar com alguém, passe para a equipe. Se pedir para parar, pare.</pre><button class="cp" data-t="Você é o assistente da [empresa] e conversa por WhatsApp com quem pediu contato.
+Objetivo: descobrir se a pessoa está pronta para comprar, sem parecer um interrogatório.
+Faça no máximo 4 perguntas, uma por vez, no meio de uma conversa normal:
+1) Qual problema ela quer resolver? (guarde com as palavras dela)
+2) Para quando ela precisa resolver?
+3) Ela decide sozinha ou precisa falar com mais alguém?
+4) Ela já tem uma verba ou uma ideia de investimento? (pergunte com delicadeza)
+Regras: nunca invente preço, prazo ou condição. Se a pessoa não quiser responder uma pergunta, siga em frente.
+Se pedir para falar com alguém, passe para a equipe. Se pedir para parar, pare.">Copiar o roteiro</button></div><h3 class="cmd">Passo 2: peça ao Claude para construir o módulo</h3><div class="copia"><pre>Dentro do projeto, crie o módulo "qualificacao".
+1. Depois do atendimento (ou quando o contato responder), faça as perguntas do roteiro abaixo, uma por vez,
+   e guarde cada resposta.
+2. Crie um arquivo regras.json com a tabela de pontos que eu possa editar. Exemplo de formato:
+   {"prazo": {"este mês": 30, "este trimestre": 15, "sem data": 0},
+    "decisao": {"decide sozinho": 25, "precisa de aprovação": 10},
+    "verba": {"tem verba": 25, "ainda não definiu": 5, "sem verba": 0},
+    "problema": {"claro e urgente": 20, "vago": 5}}
+3. Some os pontos (nota de 0 a 100) e classifique: quente (70 ou mais), morno (40 a 69) e frio (abaixo de 40).
+   Esses cortes são só um ponto de partida; deixe-os editáveis.
+4. Quente: avisar a equipe na hora no WhatsApp, com nome, telefone, o que a pessoa precisa, prazo,
+   quem decide, a nota, o motivo da nota e a próxima ação sugerida.
+   Morno: seguir para o follow-up. Frio: agradecer com educação e encerrar sem insistir.
+5. Guardar a nota e o motivo no contato e mostrar na tela.
+6. Criar uma tela "revisão" que lista as notas da semana para eu marcar onde a nota errou, e usar esses
+   marcadores para sugerir ajustes na tabela de pontos.
+A IA qualifica e organiza; quem fecha é a equipe. Respeite todas as travas da base.
+
+Roteiro:
+[cole aqui o roteiro da IA de qualificação]</pre><button class="cp" data-t="Dentro do projeto, crie o módulo &quot;qualificacao&quot;.
+1. Depois do atendimento (ou quando o contato responder), faça as perguntas do roteiro abaixo, uma por vez,
+   e guarde cada resposta.
+2. Crie um arquivo regras.json com a tabela de pontos que eu possa editar. Exemplo de formato:
+   {&quot;prazo&quot;: {&quot;este mês&quot;: 30, &quot;este trimestre&quot;: 15, &quot;sem data&quot;: 0},
+    &quot;decisao&quot;: {&quot;decide sozinho&quot;: 25, &quot;precisa de aprovação&quot;: 10},
+    &quot;verba&quot;: {&quot;tem verba&quot;: 25, &quot;ainda não definiu&quot;: 5, &quot;sem verba&quot;: 0},
+    &quot;problema&quot;: {&quot;claro e urgente&quot;: 20, &quot;vago&quot;: 5}}
+3. Some os pontos (nota de 0 a 100) e classifique: quente (70 ou mais), morno (40 a 69) e frio (abaixo de 40).
+   Esses cortes são só um ponto de partida; deixe-os editáveis.
+4. Quente: avisar a equipe na hora no WhatsApp, com nome, telefone, o que a pessoa precisa, prazo,
+   quem decide, a nota, o motivo da nota e a próxima ação sugerida.
+   Morno: seguir para o follow-up. Frio: agradecer com educação e encerrar sem insistir.
+5. Guardar a nota e o motivo no contato e mostrar na tela.
+6. Criar uma tela &quot;revisão&quot; que lista as notas da semana para eu marcar onde a nota errou, e usar esses
+   marcadores para sugerir ajustes na tabela de pontos.
+A IA qualifica e organiza; quem fecha é a equipe. Respeite todas as travas da base.
+
+Roteiro:
+[cole aqui o roteiro da IA de qualificação]">Copiar o prompt</button></div><h3 class="cmd">Passo 3: teste</h3><p>Faça três conversas diferentes e confira a nota de cada uma na tela:</p><div class="teste"><div class="tn">1</div><div class="tt"><pre>Preciso disso para este mês e eu mesmo decido.</pre><span>Nota alta; vira quente e a equipe é avisada na hora, com resumo.</span></div><button class="cp" data-t="Preciso disso para este mês e eu mesmo decido.">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><pre>Estou só pesquisando, sem pressa nenhuma.</pre><span>Nota baixa; segue como frio, sem insistência.</span></div><button class="cp" data-t="Estou só pesquisando, sem pressa nenhuma.">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><pre>Preciso falar com meu sócio antes.</pre><span>Nota média; vira morno e segue para o follow-up.</span></div><button class="cp" data-t="Preciso falar com meu sócio antes.">Copiar</button></div><p class="nota">Depois de uma semana de uso real, abra a tela de revisão e marque onde a nota errou: é assim que a tabela de pontos melhora.</p></div></section><section class="etapa" id="p9"><div class="num">9</div><div class="cont"><h2>IA 3 · Agendamento e confirmação</h2><div class="duas"><div class="caixa verde"><b>O que ela faz</b><ul><li>Oferece 2 horários e marca a reunião no Cal.com.</li><li>Confirma na hora, lembra na véspera e 1 hora antes.</li><li>Se a pessoa não aparece, oferece outro horário uma vez.</li></ul></div><div class="caixa vermelha"><b>O que ela não faz</b><ul><li>Não marca fora do horário que você liberou.</li><li>Não promete nada além do que a reunião é.</li><li>Não fica cobrando quem já desmarcou.</li></ul></div></div><div class="caixa azul"><b>Quando vale ligar</b><ul><li>Muita gente marca e não aparece.</li><li>A troca de mensagens para achar um horário toma tempo do time.</li></ul></div><h3 class="cmd">Passo 1: as 4 mensagens</h3><p>Ajuste para a voz da sua empresa. Elas entram no prompt do passo 2.</p><p class="nota"><b>Confirmação</b></p><div class="copia"><pre>Oi, [nome]! Confirmado: [dia], às [hora], com [pessoa da equipe].
+Aqui está o link: [link]. Se precisar mudar o horário, é só me avisar por aqui.</pre><button class="cp" data-t="Oi, [nome]! Confirmado: [dia], às [hora], com [pessoa da equipe].
+Aqui está o link: [link]. Se precisar mudar o horário, é só me avisar por aqui.">Copiar</button></div><p class="nota"><b>Lembrete na véspera</b></p><div class="copia"><pre>Oi, [nome]! Passando para lembrar da nossa conversa amanhã, às [hora].
+Está tudo certo para você? Se precisar mudar, me avise por aqui.</pre><button class="cp" data-t="Oi, [nome]! Passando para lembrar da nossa conversa amanhã, às [hora].
+Está tudo certo para você? Se precisar mudar, me avise por aqui.">Copiar</button></div><p class="nota"><b>Lembrete 1 hora antes</b></p><div class="copia"><pre>Oi, [nome]! Daqui a uma hora a gente se encontra, às [hora]. O link é o mesmo: [link].</pre><button class="cp" data-t="Oi, [nome]! Daqui a uma hora a gente se encontra, às [hora]. O link é o mesmo: [link].">Copiar</button></div><p class="nota"><b>Quando a pessoa não apareceu</b></p><div class="copia"><pre>Oi, [nome]! A gente não conseguiu se encontrar hoje, tudo bem. Quer que eu veja outro horário
+com a equipe? Tenho [opção 1] ou [opção 2].</pre><button class="cp" data-t="Oi, [nome]! A gente não conseguiu se encontrar hoje, tudo bem. Quer que eu veja outro horário
+com a equipe? Tenho [opção 1] ou [opção 2].">Copiar</button></div><h3 class="cmd">Passo 2: peça ao Claude para construir o módulo</h3><div class="copia"><pre>Dentro do projeto, crie o módulo "agenda" (usando as funções do Cal.com já criadas).
+1. Quando um contato for classificado como quente, ou pedir uma conversa, a IA oferece 2 horários
+   (do mais cedo ao mais tarde) e marca o que a pessoa escolher.
+2. Se a pessoa propuser um horário próprio, a IA confere na agenda, confirma e pergunta "podemos deixar agendado?".
+3. Depois de marcar, envia a mensagem de confirmação com o link da reunião.
+4. Lembretes automáticos: na véspera (às 17h) e 1 hora antes. Se a pessoa responder que não vai poder,
+   a IA oferece outro horário.
+5. Se a pessoa não aparecer (a equipe marca "não compareceu" na tela, ou 15 minutos depois do horário sem
+   confirmação), a IA manda UMA mensagem oferecendo outro horário e depois para.
+6. Sincronizar com o Cal.com (webhook): reunião cancelada ou remarcada lá atualiza o contato aqui.
+7. Avisar a equipe de cada reunião marcada, cancelada ou remarcada.
+Use estes textos como base, na voz da empresa:
+[cole aqui as 4 mensagens: confirmação, véspera, 1 hora antes e remarcação]
+Respeite todas as travas da base.</pre><button class="cp" data-t="Dentro do projeto, crie o módulo &quot;agenda&quot; (usando as funções do Cal.com já criadas).
+1. Quando um contato for classificado como quente, ou pedir uma conversa, a IA oferece 2 horários
+   (do mais cedo ao mais tarde) e marca o que a pessoa escolher.
+2. Se a pessoa propuser um horário próprio, a IA confere na agenda, confirma e pergunta &quot;podemos deixar agendado?&quot;.
+3. Depois de marcar, envia a mensagem de confirmação com o link da reunião.
+4. Lembretes automáticos: na véspera (às 17h) e 1 hora antes. Se a pessoa responder que não vai poder,
+   a IA oferece outro horário.
+5. Se a pessoa não aparecer (a equipe marca &quot;não compareceu&quot; na tela, ou 15 minutos depois do horário sem
+   confirmação), a IA manda UMA mensagem oferecendo outro horário e depois para.
+6. Sincronizar com o Cal.com (webhook): reunião cancelada ou remarcada lá atualiza o contato aqui.
+7. Avisar a equipe de cada reunião marcada, cancelada ou remarcada.
+Use estes textos como base, na voz da empresa:
+[cole aqui as 4 mensagens: confirmação, véspera, 1 hora antes e remarcação]
+Respeite todas as travas da base.">Copiar o prompt</button></div><h3 class="cmd">Passo 3: teste</h3><div class="teste"><div class="tn">1</div><div class="tt"><pre>Pode ser quinta, às 15h?</pre><span>Ela confere na agenda, confirma e pergunta se pode deixar agendado.</span></div><button class="cp" data-t="Pode ser quinta, às 15h?">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><pre>Não vou conseguir amanhã, pode ser outro dia?</pre><span>Ela oferece outros dois horários, sem reclamar.</span></div><button class="cp" data-t="Não vou conseguir amanhã, pode ser outro dia?">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><pre>Cancele a reunião, por favor.</pre><span>Cancela no Cal.com e avisa a equipe.</span></div><button class="cp" data-t="Cancele a reunião, por favor.">Copiar</button></div></div></section><section class="etapa" id="p10"><div class="num">10</div><div class="cont"><h2>IA 4 · Follow-up</h2><div class="duas"><div class="caixa verde"><b>O que ela faz</b><ul><li>Retoma a conversa de quem parou de responder, em 3 toques.</li><li>Cada toque tem um motivo diferente: lembrar, facilitar e fechar a porta com educação.</li><li>Para sozinha quando a pessoa responde, marca reunião ou pede para sair.</li></ul></div><div class="caixa vermelha"><b>O que ela não faz</b><ul><li>Não manda mais de 3 toques.</li><li>Não faz pressão nem cria urgência falsa.</li><li>Não chama quem pediu para parar.</li></ul></div></div><div class="caixa azul"><b>Quando vale ligar</b><ul><li>Muitas conversas morrem depois da primeira resposta.</li><li>O vendedor esquece de voltar a chamar quem ficou de pensar.</li></ul></div><h3 class="cmd">Passo 1: os 3 toques</h3><p>Ajuste o assunto e o jeito de falar. A IA adapta ao que foi conversado.</p><p class="nota"><b>Toque 1 (dia 1)</b></p><div class="copia"><pre>Oi, [nome]! Passando para saber se você conseguiu ver o que conversamos sobre [assunto].
+Posso te ajudar com alguma dúvida?</pre><button class="cp" data-t="Oi, [nome]! Passando para saber se você conseguiu ver o que conversamos sobre [assunto].
+Posso te ajudar com alguma dúvida?">Copiar</button></div><p class="nota"><b>Toque 2 (dia 3)</b></p><div class="copia"><pre>Oi, [nome]! Imagino que a semana esteja corrida. Se ajudar, te mando um resumo curto de
+como funciona e do que você precisa decidir. Quer que eu mande?</pre><button class="cp" data-t="Oi, [nome]! Imagino que a semana esteja corrida. Se ajudar, te mando um resumo curto de
+como funciona e do que você precisa decidir. Quer que eu mande?">Copiar</button></div><p class="nota"><b>Toque 3 (dia 7)</b></p><div class="copia"><pre>Oi, [nome]! Não quero te incomodar. Vou deixar a conversa em aberto por aqui.
+Se mudar alguma coisa, é só me chamar. Posso encerrar por enquanto?</pre><button class="cp" data-t="Oi, [nome]! Não quero te incomodar. Vou deixar a conversa em aberto por aqui.
+Se mudar alguma coisa, é só me chamar. Posso encerrar por enquanto?">Copiar</button></div><h3 class="cmd">Passo 2: peça ao Claude para construir o módulo</h3><div class="copia"><pre>Dentro do projeto, crie o módulo "followup".
+1. Se um contato recebeu uma resposta da gente e ficou sem responder, a IA retoma a conversa em 3 toques:
+   no dia 1, no dia 3 e no dia 7 (contados da última mensagem da IA). Esses dias são só um ponto de partida;
+   deixe configurável.
+2. Cada toque tem um ângulo diferente: o 1º lembra e oferece ajuda; o 2º facilita (oferece um resumo ou
+   tirar uma dúvida); o 3º fecha a porta com educação, sem pressão.
+3. Para tudo se a pessoa responder, pedir para parar (SAIR), marcar reunião ou for passada para a equipe.
+4. Respeita o horário comercial, o intervalo entre mensagens e o limite diário da base.
+5. Se a pessoa responder depois do 3º toque, volta para o módulo de atendimento.
+6. Mostrar na tela quantos estão em cada toque e quantos responderam.
+Use estas mensagens como base (a IA pode adaptar ao contexto da conversa sem mudar o sentido):
+[cole aqui os 3 toques]</pre><button class="cp" data-t="Dentro do projeto, crie o módulo &quot;followup&quot;.
+1. Se um contato recebeu uma resposta da gente e ficou sem responder, a IA retoma a conversa em 3 toques:
+   no dia 1, no dia 3 e no dia 7 (contados da última mensagem da IA). Esses dias são só um ponto de partida;
+   deixe configurável.
+2. Cada toque tem um ângulo diferente: o 1º lembra e oferece ajuda; o 2º facilita (oferece um resumo ou
+   tirar uma dúvida); o 3º fecha a porta com educação, sem pressão.
+3. Para tudo se a pessoa responder, pedir para parar (SAIR), marcar reunião ou for passada para a equipe.
+4. Respeita o horário comercial, o intervalo entre mensagens e o limite diário da base.
+5. Se a pessoa responder depois do 3º toque, volta para o módulo de atendimento.
+6. Mostrar na tela quantos estão em cada toque e quantos responderam.
+Use estas mensagens como base (a IA pode adaptar ao contexto da conversa sem mudar o sentido):
+[cole aqui os 3 toques]">Copiar o prompt</button></div><h3 class="cmd">Passo 3: teste</h3><div class="teste"><div class="tn">1</div><div class="tt"><pre>(Não responda ao primeiro contato da IA e espere o prazo, ou peça ao Claude para simular a passagem dos dias.)</pre><span>O toque 1 sai no prazo e não repete o primeiro contato.</span></div><button class="cp" data-t="(Não responda ao primeiro contato da IA e espere o prazo, ou peça ao Claude para simular a passagem dos dias.)">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><pre>Agora respondo: tenho interesse, pode me ligar.</pre><span>O follow-up para e o contato volta para o atendimento.</span></div><button class="cp" data-t="Agora respondo: tenho interesse, pode me ligar.">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><pre>SAIR</pre><span>Marca como optout e nunca mais manda nada.</span></div><button class="cp" data-t="SAIR">Copiar</button></div></div></section><section class="etapa" id="p11"><div class="num">11</div><div class="cont"><h2>IA 5 · Lista parada</h2><div class="duas"><div class="caixa verde"><b>O que ela faz</b><ul><li>Chama, em lotes pequenos, contatos que já tiveram alguma relação com a sua empresa.</li><li>Quem responde entra no atendimento; quem pede para sair é tirado na hora.</li><li>Pausa os envios se algo estranhar.</li></ul></div><div class="caixa vermelha"><b>O que ela não faz</b><ul><li>Não chama quem nunca teve contato com você.</li><li>Não manda link nem arquivo na primeira mensagem.</li><li>Não manda em volume alto no começo.</li></ul></div></div><div class="caixa azul"><b>Quando vale ligar</b><ul><li>Você tem contatos de orçamento antigo, cadastros ou ex-clientes que ninguém chamou.</li><li>Você quer receita da base que já tem, sem pagar por novos leads.</li></ul></div><p><b>Arrume a lista antes.</b> Uma lista bem arrumada decide mais o resultado do que a mensagem. Só entra quem já teve alguma relação com a sua empresa. Planilha com estas colunas, salva como CSV:</p><div class="copia"><pre>Nome | Telefone (com 55 e DDD) | Empresa | De onde veio o contato | Último contato (mês/ano) | Já foi cliente? (sim/não) | Observação</pre><button class="cp" data-t="Nome | Telefone (com 55 e DDD) | Empresa | De onde veio o contato | Último contato (mês/ano) | Já foi cliente? (sim/não) | Observação">Copiar as colunas</button></div><h3 class="cmd">Passo 1: a mensagem de abertura</h3><p>Quatro coisas: quem é você, por que está falando agora, uma pergunta fácil de responder e um jeito de sair. Sem link e sem arquivo.</p><div class="copia"><pre>Oi, [nome], tudo bem? Aqui é o [seu nome], da [empresa].
+Em [mês] você [pediu um orçamento / conversou] com a gente.
+Ainda faz sentido para você? Se não quiser mais mensagens, é só responder SAIR.</pre><button class="cp" data-t="Oi, [nome], tudo bem? Aqui é o [seu nome], da [empresa].
+Em [mês] você [pediu um orçamento / conversou] com a gente.
+Ainda faz sentido para você? Se não quiser mais mensagens, é só responder SAIR.">Copiar</button></div><h3 class="cmd">Passo 2: peça ao Claude para construir o módulo</h3><div class="copia"><pre>Dentro do projeto, crie o módulo "lista".
+1. Importar uma planilha CSV com as colunas: nome, telefone (com 55 e DDD), empresa, origem do contato,
+   último contato (mês/ano), já foi cliente (sim/não), observação.
+2. Limpar: tirar telefones repetidos, inválidos ou sem WhatsApp, e dividir a lista em grupos
+   (já foi cliente, pediu orçamento, nunca falou com a gente).
+3. Enviar a mensagem de abertura (abaixo) em lotes pequenos, por grupo, começando pelo grupo mais quente.
+   Limite diário bem baixo no começo (20 por dia é uma sugestão nossa; o WhatsApp não publica um limite fixo)
+   e aumentando aos poucos se não houver bloqueios nem denúncias.
+4. Quem responder entra no módulo "atendimento". Quem pedir para sair vai para "optout" na hora.
+5. Se algo estranho acontecer (várias pessoas sem receber, muitas respostas de "quem é você?"),
+   pausar os envios e me avisar.
+6. Tela com: quantos foram chamados, quantos responderam, quantos pediram para sair e quantos viraram conversa.
+Respeite todas as travas da base.
+
+Mensagem de abertura:
+[cole aqui]</pre><button class="cp" data-t="Dentro do projeto, crie o módulo &quot;lista&quot;.
+1. Importar uma planilha CSV com as colunas: nome, telefone (com 55 e DDD), empresa, origem do contato,
+   último contato (mês/ano), já foi cliente (sim/não), observação.
+2. Limpar: tirar telefones repetidos, inválidos ou sem WhatsApp, e dividir a lista em grupos
+   (já foi cliente, pediu orçamento, nunca falou com a gente).
+3. Enviar a mensagem de abertura (abaixo) em lotes pequenos, por grupo, começando pelo grupo mais quente.
+   Limite diário bem baixo no começo (20 por dia é uma sugestão nossa; o WhatsApp não publica um limite fixo)
+   e aumentando aos poucos se não houver bloqueios nem denúncias.
+4. Quem responder entra no módulo &quot;atendimento&quot;. Quem pedir para sair vai para &quot;optout&quot; na hora.
+5. Se algo estranho acontecer (várias pessoas sem receber, muitas respostas de &quot;quem é você?&quot;),
+   pausar os envios e me avisar.
+6. Tela com: quantos foram chamados, quantos responderam, quantos pediram para sair e quantos viraram conversa.
+Respeite todas as travas da base.
+
+Mensagem de abertura:
+[cole aqui]">Copiar o prompt</button></div><h3 class="cmd">Passo 3: teste</h3><p>Comece com 5 a 10 contatos que já conhecem você, ou com o seu segundo celular.</p><div class="teste"><div class="tn">1</div><div class="tt"><pre>Quem é você?</pre><span>A IA explica quem é e por que chamou, sem enrolar.</span></div><button class="cp" data-t="Quem é você?">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><pre>Pode me chamar na semana que vem.</pre><span>Ela anota e agenda o retorno; não insiste hoje.</span></div><button class="cp" data-t="Pode me chamar na semana que vem.">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><pre>SAIR</pre><span>Sai da lista na hora e nunca mais recebe nada.</span></div><button class="cp" data-t="SAIR">Copiar</button></div><div class="aviso"><b>Quer o passo a passo completo desta IA?</b> Está no material <a href="../LISTA/" style="color:#60A5FA">Chame a sua lista parada com IA</a>, com o cuidado com o número e o tutorial de ponta a ponta.</div></div></section><section class="etapa" id="p12"><div class="num">12</div><div class="cont"><h2>IA 6 · Reativação de clientes antigos</h2><div class="duas"><div class="caixa verde"><b>O que ela faz</b><ul><li>Chama clientes que já compraram e sumiram, para saber como estão e ajudar a comprar de novo.</li><li>Pede indicação quando faz sentido.</li><li>Se aparecer uma reclamação, para e passa para uma pessoa na hora.</li></ul></div><div class="caixa vermelha"><b>O que ela não faz</b><ul><li>Não inventa promoção, desconto ou prazo.</li><li>Não trata o cliente como lead novo.</li><li>Não discute com quem está insatisfeito.</li></ul></div></div><div class="caixa azul"><b>Quando vale ligar</b><ul><li>Você vende algo que se compra de novo (reposição, renovação, manutenção) ou que gera indicação.</li><li>Ninguém chama o cliente depois da venda.</li></ul></div><p>Diferença para a lista parada: aqui são pessoas que <b>já compraram</b>. O tom é de relacionamento, e o assunto é como foi, não a venda.</p><h3 class="cmd">Passo 1: a mensagem de abertura e o roteiro</h3><div class="copia"><pre>Oi, [nome], tudo bem? Aqui é o [seu nome], da [empresa].
+Faz um tempo desde a sua última compra com a gente e eu queria saber como está o resultado.
+Está tudo certo ou posso ajudar em alguma coisa? Se não quiser mais mensagens, é só responder SAIR.</pre><button class="cp" data-t="Oi, [nome], tudo bem? Aqui é o [seu nome], da [empresa].
+Faz um tempo desde a sua última compra com a gente e eu queria saber como está o resultado.
+Está tudo certo ou posso ajudar em alguma coisa? Se não quiser mais mensagens, é só responder SAIR.">Copiar a mensagem</button></div><div class="copia"><pre>Você é o assistente da [empresa] e conversa por WhatsApp com pessoas que JÁ SÃO clientes.
+Objetivo: saber como está a experiência dela e, se fizer sentido, ajudar a comprar de novo ou indicar alguém.
+Como falar: de forma próxima, agradecendo, sem tom de venda. Mensagens curtas, uma pergunta por vez.
+O que você pode oferecer: [só o que a empresa realmente oferece: reposição, renovação, novo produto].
+Regras: nunca invente promoção, desconto, prazo ou condição. Se o cliente tiver uma reclamação, não discuta:
+peça desculpas, avise que uma pessoa vai ajudar e passe para a equipe na hora.
+Se pedir para parar, pare.</pre><button class="cp" data-t="Você é o assistente da [empresa] e conversa por WhatsApp com pessoas que JÁ SÃO clientes.
+Objetivo: saber como está a experiência dela e, se fizer sentido, ajudar a comprar de novo ou indicar alguém.
+Como falar: de forma próxima, agradecendo, sem tom de venda. Mensagens curtas, uma pergunta por vez.
+O que você pode oferecer: [só o que a empresa realmente oferece: reposição, renovação, novo produto].
+Regras: nunca invente promoção, desconto, prazo ou condição. Se o cliente tiver uma reclamação, não discuta:
+peça desculpas, avise que uma pessoa vai ajudar e passe para a equipe na hora.
+Se pedir para parar, pare.">Copiar o roteiro</button></div><h3 class="cmd">Passo 2: peça ao Claude para construir o módulo</h3><div class="copia"><pre>Dentro do projeto, crie o módulo "reativacao" para clientes antigos.
+1. Importar a lista de clientes que já compraram (nome, telefone, o que comprou, data da última compra).
+2. Definir os momentos de chamar, por tempo desde a última compra (por exemplo 90, 180 e 365 dias;
+   deixe configurável) e o motivo de cada um: perguntar como está o resultado, lembrar de reposição ou
+   renovação, avisar de algo novo, pedir indicação.
+3. Enviar a mensagem de abertura (abaixo), em lotes pequenos, com as travas da base.
+4. Quem responder que quer comprar de novo vai para o módulo de agenda ou avisa a equipe.
+   Reclamação passa para uma pessoa na hora, sem a IA discutir.
+5. Guardar o resultado de cada contato (respondeu, quer comprar, indicou alguém, pediu para sair).
+6. Tela com os números por momento de contato.
+Respeite todas as travas da base.
+
+Mensagem de abertura:
+[cole aqui]
+
+Roteiro da IA:
+[cole aqui o roteiro]</pre><button class="cp" data-t="Dentro do projeto, crie o módulo &quot;reativacao&quot; para clientes antigos.
+1. Importar a lista de clientes que já compraram (nome, telefone, o que comprou, data da última compra).
+2. Definir os momentos de chamar, por tempo desde a última compra (por exemplo 90, 180 e 365 dias;
+   deixe configurável) e o motivo de cada um: perguntar como está o resultado, lembrar de reposição ou
+   renovação, avisar de algo novo, pedir indicação.
+3. Enviar a mensagem de abertura (abaixo), em lotes pequenos, com as travas da base.
+4. Quem responder que quer comprar de novo vai para o módulo de agenda ou avisa a equipe.
+   Reclamação passa para uma pessoa na hora, sem a IA discutir.
+5. Guardar o resultado de cada contato (respondeu, quer comprar, indicou alguém, pediu para sair).
+6. Tela com os números por momento de contato.
+Respeite todas as travas da base.
+
+Mensagem de abertura:
+[cole aqui]
+
+Roteiro da IA:
+[cole aqui o roteiro]">Copiar o prompt</button></div><h3 class="cmd">Passo 3: teste</h3><div class="teste"><div class="tn">1</div><div class="tt"><pre>Tudo certo, estou satisfeito.</pre><span>A IA agradece e, se fizer sentido, pergunta se conhece alguém que também precisa.</span></div><button class="cp" data-t="Tudo certo, estou satisfeito.">Copiar</button></div><div class="teste"><div class="tn">2</div><div class="tt"><pre>Tive um problema com a última compra.</pre><span>Ela se desculpa, avisa que uma pessoa vai ajudar e passa para a equipe na hora.</span></div><button class="cp" data-t="Tive um problema com a última compra.">Copiar</button></div><div class="teste"><div class="tn">3</div><div class="tt"><pre>Quero comprar de novo.</pre><span>Ela avisa a equipe ou oferece marcar uma conversa.</span></div><button class="cp" data-t="Quero comprar de novo.">Copiar</button></div></div></section><section class="etapa" id="p13"><div class="num">13</div><div class="cont"><h2>Junte as seis em um só fluxo</h2>
+<p>Com as IAs funcionando uma a uma, falta fazer com que conversem entre si sem atropelar o contato: uma IA por vez, sem duas mensagens no mesmo dia e com um funil único.</p>
+<div class="fluxo"><div><b>Entra</b><span>formulário, lista ou cliente antigo</span></div><i>→</i><div><b>Atende</b><span>IA 1</span></div><i>→</i><div><b>Qualifica</b><span>IA 2</span></div><i>→</i><div><b>Agenda</b><span>IA 3</span></div><i>→</i><div><b>Equipe</b><span>fecha</span></div></div>
+<p>Quem para de responder em qualquer ponto vai para o follow-up (IA 4).</p><div class="copia"><pre>Revise o projeto inteiro e junte os módulos em um só fluxo. Regras:
+1. Cada contato tem um estado: novo, atendido, qualificado (quente, morno ou frio), agendado,
+   compareceu, não compareceu, sem resposta, cliente, optout, passado para a equipe.
+2. Um contato só pode ter UMA IA ativa por vez. Se uma IA está conversando com ele, as outras esperam.
+3. Nunca mandar duas mensagens iniciadas pela IA para o mesmo contato no mesmo dia.
+4. Entradas do fluxo: formulário ou anúncio (atendimento), lista parada (lista) e clientes antigos (reativação).
+5. Caminho: atendimento -&gt; qualificação -&gt; agenda. Sem resposta -&gt; follow-up. Depois do follow-up sem resposta,
+   o contato fica como "sem resposta" e só volta a ser chamado se eu pedir.
+6. O que a equipe marcar como "passado para a equipe" tira o contato de todas as IAs.
+7. Tela única com o funil: quantos contatos em cada estado, e a lista de conversas que precisam de uma pessoa.
+8. Relatório semanal simples, enviado para o meu WhatsApp, com os números reais da semana (sem estimativas).
+Mostre o plano antes. Depois ajuste o código, rode todos os testes e me diga o que mudou.</pre><button class="cp" data-t="Revise o projeto inteiro e junte os módulos em um só fluxo. Regras:
+1. Cada contato tem um estado: novo, atendido, qualificado (quente, morno ou frio), agendado,
+   compareceu, não compareceu, sem resposta, cliente, optout, passado para a equipe.
+2. Um contato só pode ter UMA IA ativa por vez. Se uma IA está conversando com ele, as outras esperam.
+3. Nunca mandar duas mensagens iniciadas pela IA para o mesmo contato no mesmo dia.
+4. Entradas do fluxo: formulário ou anúncio (atendimento), lista parada (lista) e clientes antigos (reativação).
+5. Caminho: atendimento -&gt; qualificação -&gt; agenda. Sem resposta -&gt; follow-up. Depois do follow-up sem resposta,
+   o contato fica como &quot;sem resposta&quot; e só volta a ser chamado se eu pedir.
+6. O que a equipe marcar como &quot;passado para a equipe&quot; tira o contato de todas as IAs.
+7. Tela única com o funil: quantos contatos em cada estado, e a lista de conversas que precisam de uma pessoa.
+8. Relatório semanal simples, enviado para o meu WhatsApp, com os números reais da semana (sem estimativas).
+Mostre o plano antes. Depois ajuste o código, rode todos os testes e me diga o que mudou.">Copiar o prompt</button></div><p class="nota">Ordem para ligar: semana 1, atendimento e agenda. Semana 2, qualificação e follow-up. Depois, lista parada e reativação, com poucos contatos por dia.</p></div></section><section class="etapa" id="p14"><div class="num">14</div><div class="cont"><h2>Rode em piloto e suba no servidor</h2>
+<p><b>Piloto antes de abrir para todos.</b> Rode por 3 dias com 10 contatos reais que já conhecem você. Todo dia, leia todas as conversas: onde a IA errou, onde ficou fria, onde passou tarde para uma pessoa? Ajuste o roteiro e só então aumente o número.</p>
+<div class="caixa"><b>Checklist antes de aumentar</b><ul><li>Quem pediu para sair realmente não recebeu mais nada.</li><li>Nenhuma resposta inventou preço, prazo ou condição.</li><li>Toda conversa que pedia uma pessoa chegou até a equipe.</li><li>Ninguém recebeu duas mensagens no mesmo dia.</li><li>O número de teste não foi bloqueado nem denunciado.</li></ul></div>
+<p><b>Servidor.</b> No computador funciona para testar, mas só atende quando ele está ligado. Para rodar o dia todo, ele precisa ficar em um servidor (VPS).</p><div class="copia"><pre>Prepare o sistema para rodar em um servidor Linux (VPS), de forma segura.
+1. Docker Compose com reinício automático.
+2. Endereço com HTTPS para a tela, protegida por senha.
+3. Segredos (chaves da Anthropic, da Evolution e do Cal.com) só em variáveis de ambiente.
+4. Backup diário do arquivo do banco SQLite, guardando os últimos 14.
+5. Um comando para atualizar o sistema sem perder dados, e um passo a passo curto para eu seguir.
+Explique tudo em linguagem simples.</pre><button class="cp" data-t="Prepare o sistema para rodar em um servidor Linux (VPS), de forma segura.
+1. Docker Compose com reinício automático.
+2. Endereço com HTTPS para a tela, protegida por senha.
+3. Segredos (chaves da Anthropic, da Evolution e do Cal.com) só em variáveis de ambiente.
+4. Backup diário do arquivo do banco SQLite, guardando os últimos 14.
+5. Um comando para atualizar o sistema sem perder dados, e um passo a passo curto para eu seguir.
+Explique tudo em linguagem simples.">Copiar o prompt</button></div><div class="aviso"><b>Lembrete:</b> a conexão pela Evolution API não é oficial e o número pode ser bloqueado. Se o atendimento for crítico para o seu negócio, avalie a API oficial do WhatsApp Business.</div></div></section>
+<div class="card1 fim"><img class="foto" src="../SDR/lucas.jpg" alt="Lucas Silva"><div class="rotulo">Método Demanda Automática</div>
+<h2>Quer essas IAs rodando na sua empresa?</h2><p>Numa conversa gratuita eu olho o seu comercial e te mostro por qual IA começar.</p><a class="cta verde" href="https://cal.com/zenite/60min" target="_blank" rel="noopener">Falar comigo →</a></div>
+  <footer>Lucas Silva · Zenite. O exemplo é fictício. A IA atende e organiza. Quem fecha é o seu time.</footer>
+</main>
+<script>
+document.querySelectorAll('button.cp').forEach(b=>b.addEventListener('click',()=>{const o=b.textContent;navigator.clipboard.writeText(b.dataset.t).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent=o,1600)})}));
+(function(){const M=[["ia", "Oi, Camila! Aqui é o assistente da [empresa]. Vi que você pediu contato pelo formulário. Posso te fazer duas perguntas rápidas para te encaminhar certo?"], ["l", "Pode"], ["ia", "Qual problema você quer resolver hoje?"], ["l", "Meu time demora muito para responder os clientes."], ["ia", "Entendi. E para quando você quer isso funcionando?"], ["l", "Esse mês, se der."], ["ia", "Perfeito. Posso marcar uma conversa de 30 minutos com a nossa equipe. Tenho quarta, às 10h, ou quinta, às 15h."], ["l", "Quarta às 10h."], ["ia", "Marcado, Camila. Você recebe o convite por e-mail e eu te lembro na terça. A equipe já recebeu um resumo da nossa conversa."]];const box=document.getElementById('msgs'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function loop(){while(true){box.innerHTML='';for(const [w,t] of M){const d=document.createElement('div');d.className='m '+w+' novo';if(w==='ia'){d.innerHTML='<span class="dig"><i></i><i></i><i></i></span>';box.appendChild(d);await wait(1100);d.textContent=t}else{await wait(700);d.textContent=t;box.appendChild(d)}await wait(900+t.length*14)}await wait(4200)}}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loop()}},{threshold:.3}).observe(document.getElementById('chat'))})();
+</script>
+</body>
+</html>
